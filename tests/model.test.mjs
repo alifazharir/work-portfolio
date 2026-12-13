@@ -1,4 +1,10 @@
 import test from 'node:test'
+import {
+  displayRow,
+  glossaryFor,
+  translationDraft,
+  upgradeRow,
+} from '../src/data/localization.mjs'
 import assert from 'node:assert/strict'
 import { readFile, readdir } from 'node:fs/promises'
 import {
@@ -35,8 +41,7 @@ test('every JSON collection has stable IDs, valid references, and compatible rec
   }
   assert.equal(seed.profile.length, 1)
 })
-test('all published media have local files, captions and Indonesian translations', async () => {
-  const catalog = await json('id')
+test('all published media have local files, captions and English translations', async () => {
   const media = new URL('../public/media/', import.meta.url)
   const files = new Set(await readdir(media))
   const used = new Set()
@@ -46,7 +51,7 @@ test('all published media have local files, captions and Indonesian translations
     assert.equal(new Set(paths).size, paths.length)
     for (const item of gallery) {
       assert.ok(item.caption.trim())
-      assert.ok(catalog[item.caption], item.caption)
+      assert.ok(item.caption_en?.trim())
     }
     if (row.image_path) paths.push(row.image_path)
     for (const path of paths) {
@@ -124,4 +129,94 @@ test('links and required fields are validated at the service boundary', () => {
   row.link_url = 'mailto:hello@example.org'
   assert.doesNotThrow(() => validateRow('social_links', row))
   assert.throws(() => validateRow('social_links', { ...row, sort_order: 0.5 }))
+})
+
+test('editing the main text preserves English and invalidates only changed translations', () => {
+  const record = {
+    title: 'Magang',
+    summary: 'Ringkasan',
+    tags: ['Klaim', 'Angka'],
+    en: {
+      title: 'Internship',
+      summary: 'Summary',
+      tags: ['Claims', 'Numbers'],
+    },
+  }
+  const glossary = glossaryFor(seed)
+  const values = {
+    title: 'Research',
+    summary: 'Ringkasan',
+    tags: 'Angka\nProjects\nKlaim',
+    category: 'Proyek terapan',
+  }
+  const gallery = [{ path: 'a', caption: 'Laporan' }]
+  const draft = translationDraft(record, values, gallery, glossary, {})
+  assert.deepEqual(draft.en, {
+    summary: 'Summary',
+    tags: ['Numbers', 'Projects', 'Claims'],
+    category: 'Applied project',
+  })
+  const manual = Object.fromEntries(
+    draft.inputs
+      .filter((i) => ['category', 'caption'].includes(i.key))
+      .map((i) => [i.id, i.key === 'category' ? '' : 'Report']),
+  )
+  const corrected = translationDraft(record, values, gallery, glossary, manual)
+  const saved = {
+    ...values,
+    tags: values.tags.split('\n'),
+    gallery: corrected.images,
+    en: corrected.en,
+  }
+  assert.equal(displayRow(saved, 'id').title, 'Research')
+  assert.equal(displayRow(saved, 'id').gallery[0].caption, 'Laporan')
+  assert.equal(displayRow(saved, 'en').gallery[0].caption, 'Report')
+  assert.equal(displayRow(saved, 'en').title, 'Research')
+  assert.equal(displayRow(saved, 'en').category, 'Proyek terapan')
+  assert.equal(displayRow(saved, 'en').summary, 'Summary')
+  assert.equal(
+    translationDraft(saved, values, corrected.images, glossary, {}).en.category,
+    undefined,
+  )
+})
+test('legacy browser data keeps local edits, links, lists and captions', () => {
+  const initial = {
+    title: 'Proyek',
+    summary: 'Ringkasan',
+    tags: ['Klaim', 'Angka'],
+    en: { title: 'Project', summary: 'Summary', tags: ['Claims', 'Numbers'] },
+    gallery: [{ path: 'a', caption: 'Laporan', caption_en: 'Report' }],
+  }
+  const original = {
+    title: 'Project',
+    summary: 'Research',
+    tags: ['Numbers', 'Projects'],
+    gallery: [
+      { path: 'a', caption: 'Report' },
+      { path: 'b', caption: 'Tools' },
+    ],
+    link_url: 'https://example.com',
+  }
+  const row = upgradeRow(original, initial)
+  assert.equal(row.title, 'Proyek')
+  assert.equal(row.summary, 'Research')
+  assert.deepEqual(row.tags, ['Angka', 'Projects'])
+  assert.equal(row.gallery[0].caption, 'Laporan')
+  assert.equal(row.gallery[1].caption, 'Tools')
+  assert.equal(displayRow(row, 'en').title, original.title)
+  assert.deepEqual(displayRow(row, 'en').tags, original.tags)
+  assert.equal(row.link_url, original.link_url)
+  assert.equal(upgradeRow(row, initial), row)
+  assert.equal(upgradeRow(original).title, original.title)
+})
+test('opening and saving any bundled entry keeps both language variants', () => {
+  const glossary = glossaryFor(seed)
+  for (const row of Object.values(seed).flat()) {
+    const values = { ...row }
+    for (const key of ['details', 'tags'])
+      if (key in values) values[key] = values[key].join('\n')
+    const draft = translationDraft(row, values, row.gallery || [], glossary, {})
+    assert.deepEqual(draft.en, row.en, row.title)
+    assert.deepEqual(draft.images, row.gallery || [], row.title)
+  }
 })

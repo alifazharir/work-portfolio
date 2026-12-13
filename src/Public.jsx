@@ -25,14 +25,15 @@ import { portfolio } from './data/service'
 import { WorkArt } from './Graphics'
 import { Attachment, MediaImage } from './Media'
 import Gallery from './Gallery'
+import { displayRow } from './data/localization.mjs'
 import { useScrollReveal } from './ScrollReveal'
 
 function ResourceLinks({ row }) {
   const { t } = useLanguage()
   const urls = [
-    [row.link_url, row.link_label || 'Open resource'],
-    [row.repo_url, 'Repository'],
-    [row.demo_url, 'Live demo'],
+    [row.link_url, row.link_label || t('Open resource')],
+    [row.repo_url, t('Repository')],
+    [row.demo_url, t('Live demo')],
   ].filter(([u]) => safeLink(u))
   return (
     <div className="resources">
@@ -45,7 +46,7 @@ function ResourceLinks({ row }) {
           target="_blank"
           rel="noreferrer"
         >
-          {t(label)}
+          {label}
           <ArrowUpRight size={14} />
         </a>
       ))}
@@ -384,7 +385,7 @@ function Section({ s, rows, profile, standalone = false }) {
                   <p>{r.period}</p>
                   {r.highlight && (
                     <p>
-                      {t(r.highlight_label || 'GPA')} {r.highlight}
+                      {r.highlight_label || t('GPA')} {r.highlight}
                     </p>
                   )}
                   {r.image_path && <MediaImage path={r.image_path} />}
@@ -491,7 +492,7 @@ export default function Public(props) {
   )
 }
 function PublicPage({ theme, page = '' }) {
-  const { t } = useLanguage()
+  const { t, lang } = useLanguage()
   const [data, setData] = useState(null),
     [error, setError] = useState(''),
     [busy, setBusy] = useState(false),
@@ -531,26 +532,7 @@ function PublicPage({ theme, page = '' }) {
       document.removeEventListener('visibilitychange', visible)
     }
   }, [refresh])
-  const localize = (row) =>
-    Object.fromEntries(
-      Object.entries(row).map(([k, v]) => [
-        k,
-        [
-          'title',
-          'short_title',
-          'summary',
-          'period',
-          'location',
-          'category',
-          'subtitle',
-          'status',
-        ].includes(k)
-          ? t(v)
-          : ['details', 'tags'].includes(k)
-            ? v.map(t)
-            : v,
-      ]),
-    )
+  const localize = (row) => displayRow(row, lang)
   const entries = (data?.entries || [])
     .map(localize)
     .filter(
@@ -607,9 +589,9 @@ function PublicPage({ theme, page = '' }) {
   }, [standaloneTitle, profile?.title, page])
   const directory = [...sections.map((s) => ({ key: s.key, title: s.title }))]
   if (entries.some((r) => r.collection === 'publications'))
-    directory.push({ key: 'research', title: 'Research & publications' })
+    directory.push({ key: 'research', title: t('Research & publications') })
   if (entries.some((r) => r.collection === 'projects'))
-    directory.push({ key: 'projects', title: 'Projects' })
+    directory.push({ key: 'projects', title: t('Projects') })
   return (
     <>
       <a className="skip-link" href="#main">
@@ -669,7 +651,7 @@ function PublicPage({ theme, page = '' }) {
                   href={s.key === 'contact' ? '#contact' : base + s.key + '/'}
                   onClick={() => setMenu(false)}
                 >
-                  {t(s.title)}
+                  {s.title}
                   <ArrowDownRight size={14} />
                 </a>
               ))}
@@ -701,7 +683,7 @@ function PublicPage({ theme, page = '' }) {
             </a>
             {current && pageRows.length ? (
               <>
-                <h1>{t(standaloneTitle)}</h1>
+                <h1>{collection ? t(standaloneTitle) : standaloneTitle}</h1>
                 <Section
                   standalone
                   s={{ ...current, title: standaloneTitle }}

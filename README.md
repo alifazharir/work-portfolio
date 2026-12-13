@@ -1,6 +1,6 @@
 # Alif Azhari · Personal portfolio
 
-The bilingual portfolio combines the original CV with selected material from the owner’s LinkedIn profile. It opens in Indonesian and remembers the ID or EN selection. The English studio works entirely in the current browser. No environment file or Supabase account is required.
+The bilingual portfolio combines the original CV with selected material from the owner’s LinkedIn profile. It opens in Indonesian and remembers the ID or EN selection. The Indonesian studio works entirely in the current browser. Author content in **Teks utama**, then review optional English equivalents under **Versi Inggris**. English expressions entered in the main form stay as typed. No environment file or Supabase account is required.
 
 ## Run locally
 
@@ -25,9 +25,9 @@ Open the URL printed by Vite. Append `admin/` for the studio. Use `pnpm test`, `
 
 | Path | Purpose |
 | --- | --- |
-| `public/content/records.json` | English source records, grouped by collection. |
+| `public/content/records.json` | Original text grouped by collection, with optional English fields in `en` and gallery captions in `caption_en`. |
 | `public/content/sections.json` | Section titles, order and visibility. |
-| `public/content/id.json` | Indonesian translations. New text retains its original language until translated. |
+| `public/content/id.json` | Dictionary for fixed public interface labels and skill symbols. Studio text is rendered directly. |
 | `public/media/`, `public/icons/` | Local copies of selected portfolio images and brand marks. |
 | `src/data/service.js` | Data interface used by the public pages and studio. |
 | `src/data/browser-store.js` | JSON loading, IndexedDB transactions, image resolution and updates across tabs. |

@@ -1,8 +1,10 @@
+import { glossaryFor } from './localization.mjs'
 import {
   collections,
   createRow,
   mergeRows,
   publicSnapshot,
+  publishedProjects,
   rowKey,
   validateRow,
 } from './model.mjs'
@@ -65,7 +67,7 @@ function database() {
       open.onerror = () =>
         reject(
           new Error(
-            'Browser storage is unavailable. Allow site storage to use the local editor.',
+            'Penyimpanan peramban tidak tersedia. Izinkan situs menyimpan data untuk menggunakan Studio lokal.',
           ),
         )
     }).catch((e) => {
@@ -89,7 +91,9 @@ function extension(file, slot) {
       ? { 'image/webp': 'webp', 'image/jpeg': 'jpg', 'image/png': 'png' }
       : { 'application/pdf': 'pdf' }
   if (!types[file.type] || !file.size || file.size > 5242880)
-    throw new Error('Choose a supported, nonempty file up to 5 MB.')
+    throw new Error(
+      'Pilih berkas yang didukung, tidak kosong, dan berukuran maksimal 5 MB.',
+    )
   return types[file.type]
 }
 async function change(kind, previous, values, files = {}, remove = false) {
@@ -98,7 +102,7 @@ async function change(kind, previous, values, files = {}, remove = false) {
     (!previous && kind === 'sections') ||
     (remove && kind === 'sections')
   )
-    throw new Error('Invalid collection operation.')
+    throw new Error('Operasi ini tidak tersedia untuk koleksi tersebut.')
   const [initial, db] = await Promise.all([seed(), database()])
   return new Promise((resolve, reject) => {
     const tx = db.transaction(['changes', 'files'], 'readwrite'),
@@ -114,11 +118,11 @@ async function change(kind, previous, values, files = {}, remove = false) {
           current.find((row) => rowKey(kind, row) === rowKey(kind, previous))
         if (previous && (!saved || saved.updated_at !== previous.updated_at))
           throw new Error(
-            'Another tab changed this entry. Close the editor and refresh before saving.',
+            'Entri ini berubah di tab lain. Tutup penyunting dan muat ulang sebelum menyimpan.',
           )
         if (!previous && kind === 'profile' && current.length)
           throw new Error(
-            'Only one profile can be active. Edit the existing profile.',
+            'Hanya satu profil yang dapat aktif. Sunting profil yang sudah ada.',
           )
         const row = { ...(saved || createRow(kind)), ...values }
         const key = rowKey(kind, row)
@@ -128,15 +132,24 @@ async function change(kind, previous, values, files = {}, remove = false) {
             const existing = new Set(
               (saved?.gallery || []).map((item) => item.path),
             )
-            row.gallery = values.gallery.map(({ path, caption, file }) => {
-              if (file) {
-                path = crypto.randomUUID() + '.' + extension(file, 'image_path')
-                media.put(file, path)
-              } else if (!existing.has(path)) {
-                throw new Error('Choose a valid gallery image.')
-              }
-              return { path, caption: caption.trim() || row.title }
-            })
+            row.gallery = values.gallery.map(
+              ({ path, caption, caption_en, file }) => {
+                if (file) {
+                  path =
+                    crypto.randomUUID() + '.' + extension(file, 'image_path')
+                  media.put(file, path)
+                } else if (!existing.has(path)) {
+                  throw new Error('Pilih gambar galeri yang valid.')
+                }
+                return {
+                  path,
+                  caption: caption.trim() || row.title,
+                  caption_en:
+                    caption_en?.trim() ||
+                    (!caption.trim() ? row.en?.title : ''),
+                }
+              },
+            )
           }
           for (const slot of ['image_path', 'file_path']) {
             const file = files[slot]
@@ -174,7 +187,9 @@ async function change(kind, previous, values, files = {}, remove = false) {
     }
     tx.onabort = () =>
       reject(
-        failure || tx.error || new Error('The local save did not complete.'),
+        failure ||
+          tx.error ||
+          new Error('Perubahan belum tersimpan. Coba lagi.'),
       )
   })
 }
@@ -201,6 +216,9 @@ export const browserPortfolio = {
     return {
       rows: rows.slice(page * size, (page + 1) * size),
       count: rows.length,
+      glossary: glossaryFor(initial),
+      projectCount:
+        kind === 'metrics' ? publishedProjects(initial, changes) : undefined,
     }
   },
   save: (kind, previous, values, files) =>

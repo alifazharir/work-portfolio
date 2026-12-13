@@ -113,7 +113,7 @@
   "Research & publications": "Riset & publikasi",
   "Research & projects": "Riset & proyek",
   "Index": "Menu",
-  "Academic GPA": "IPK",
+  "Academic GPA": "Indeks Prestasi Kumulatif",
   "Publication accreditation": "Akreditasi publikasi",
   "Portfolio": "Portofolio",
   "Local studio": "Studio lokal",
@@ -316,5 +316,8 @@
   "Certifications": "Sertifikasi",
   "Achievements": "Prestasi",
   "Show all": "Tampilkan semua",
-  "Show less": "Tampilkan lebih sedikit"
+  "Show less": "Tampilkan lebih sedikit",
+  "Internships": "Pengalaman Magang",
+  "Total projects": "Jumlah Proyek",
+  "PAI exams passed": "Ujian PAI Dilulusi"
 }

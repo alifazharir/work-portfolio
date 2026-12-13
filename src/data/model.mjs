@@ -1,3 +1,4 @@
+import { upgradeRow } from './localization.mjs'
 export const grouping = {
   profile: 'about',
   metrics: 'about',
@@ -32,15 +33,20 @@ export function mergeRows(seed, kind, changes) {
     .forEach((change) => {
       if (change.row) {
         // Preserve local edits from before achievements had a separate section.
-        const row = change.row
+        const row = upgradeRow(change.row, map.get(change.key))
         if (kind === 'achievements' && row.section_key === 'recognition')
           map.set(change.key, { ...row, section_key: 'achievements' })
         else if (
           kind === 'sections' &&
+          !change.row.en &&
           row.key === 'recognition' &&
           row.title === 'Credentials & achievements'
         )
-          map.set(change.key, { ...row, title: 'Certifications' })
+          map.set(change.key, {
+            ...row,
+            title: 'Sertifikasi',
+            en: { title: 'Certifications' },
+          })
         else map.set(change.key, row)
       } else map.delete(change.key)
     })
@@ -50,7 +56,13 @@ export function mergeRows(seed, kind, changes) {
       rowKey(kind, a).localeCompare(rowKey(kind, b)),
   )
 }
+export function publishedProjects(seed, changes) {
+  return mergeRows(seed, 'projects', changes).filter((row) => row.published)
+    .length
+}
+
 export function publicSnapshot(seed, changes) {
+  const projectCount = publishedProjects(seed, changes)
   const sections = mergeRows(seed, 'sections', changes).filter(
     (row) => row.published,
   )
@@ -67,6 +79,10 @@ export function publicSnapshot(seed, changes) {
         .map((row) => ({ ...row, collection: kind })),
     )
     .sort((a, b) => a.sort_order - b.sort_order || a.id.localeCompare(b.id))
+  for (const row of entries) {
+    if (row.collection === 'metrics' && row.auto_projects)
+      row.highlight = String(projectCount)
+  }
   return {
     sections: sections.filter((s) =>
       entries.some((r) => r.section_key === s.key),
@@ -75,9 +91,10 @@ export function publicSnapshot(seed, changes) {
   }
 }
 export function createRow(kind) {
-  if (!(kind in grouping)) throw new Error('Unknown content collection.')
+  if (!(kind in grouping)) throw new Error('Koleksi konten tidak dikenal.')
   return {
     id: crypto.randomUUID(),
+    en: {},
     section_key: grouping[kind],
     title: '',
     short_title: '',
@@ -102,21 +119,29 @@ export function createRow(kind) {
   }
 }
 export function validateRow(kind, row) {
+  if ((row.en?.title?.length ?? 0) > 400)
+    throw new Error('Judul Inggris maksimal 400 karakter.')
   if (!row.title.trim() || row.title.length > 400)
-    throw new Error('Enter a title between 1 and 400 characters.')
+    throw new Error('Isi judul sepanjang 1 hingga 400 karakter.')
   if (
     !Number.isSafeInteger(row.sort_order) ||
     Math.abs(row.sort_order) > 2147483647
   )
-    throw new Error('Use a whole number for display order.')
-  if (kind === 'metrics' && !/^\d+(?:[.,]\d+)?(?:[+%])?$/.test(row.highlight))
-    throw new Error('Use a number, optionally followed by + or %.')
+    throw new Error('Gunakan bilangan bulat untuk urutan tampilan.')
+  if (
+    kind === 'metrics' &&
+    !row.auto_projects &&
+    !/^\d+(?:[.,]\d+)?(?:[+%])?$/.test(row.highlight)
+  )
+    throw new Error('Masukkan angka, boleh diikuti tanda + atau %.')
   if (kind === 'sections') {
     if (
       row.home_limit != null &&
       (!Number.isSafeInteger(row.home_limit) || row.home_limit < 1)
     )
-      throw new Error('Enter a positive whole number for the homepage limit.')
+      throw new Error(
+        'Masukkan bilangan bulat positif untuk batas tampilan di beranda.',
+      )
     return
   }
   for (const key of ['link_url', 'repo_url', 'demo_url']) {
@@ -124,6 +149,6 @@ export function validateRow(kind, row) {
       (row[key] || (key === 'link_url' && kind === 'social_links')) &&
       !safeLink(row[key], kind === 'social_links')
     )
-      throw new Error('Use an HTTPS URL or a mailto contact link.')
+      throw new Error('Gunakan tautan HTTPS atau tautan kontak mailto.')
   }
 }

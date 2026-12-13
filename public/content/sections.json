@@ -1,60 +1,84 @@
 [
   {
     "key": "work",
-    "title": "Selected work",
+    "title": "Karya pilihan",
     "published": true,
     "sort_order": 10,
     "updated_at": "2026-12-13T00:00:00.000Z",
-    "home_limit": 3
+    "home_limit": 3,
+    "en": {
+      "title": "Selected work"
+    }
   },
   {
     "key": "experience",
-    "title": "Work experience",
+    "title": "Pengalaman kerja",
     "published": true,
     "sort_order": 20,
-    "updated_at": "2026-12-13T00:00:00.000Z"
+    "updated_at": "2026-12-13T00:00:00.000Z",
+    "en": {
+      "title": "Work experience"
+    }
   },
   {
     "key": "about",
-    "title": "About",
+    "title": "Profil",
     "published": true,
     "sort_order": 0,
-    "updated_at": "2026-12-13T00:00:00.000Z"
+    "updated_at": "2026-12-13T00:00:00.000Z",
+    "en": {
+      "title": "About"
+    }
   },
   {
     "key": "recognition",
-    "title": "Certifications",
+    "title": "Sertifikasi",
     "published": true,
     "sort_order": 40,
-    "updated_at": "2026-12-13T00:00:00.000Z"
+    "updated_at": "2026-12-13T00:00:00.000Z",
+    "en": {
+      "title": "Certifications"
+    }
   },
   {
     "key": "achievements",
-    "title": "Achievements",
+    "title": "Prestasi",
     "published": true,
     "sort_order": 45,
     "home_limit": 3,
-    "updated_at": "2026-12-13T00:00:00.000Z"
+    "updated_at": "2026-12-13T00:00:00.000Z",
+    "en": {
+      "title": "Achievements"
+    }
   },
   {
     "key": "activities",
-    "title": "Organizations & service",
+    "title": "Organisasi & pengabdian",
     "published": true,
     "sort_order": 50,
-    "updated_at": "2026-12-13T00:00:00.000Z"
+    "updated_at": "2026-12-13T00:00:00.000Z",
+    "en": {
+      "title": "Organizations & service"
+    }
   },
   {
     "key": "skills",
-    "title": "Skills & tools",
+    "title": "Keahlian & perangkat",
     "published": true,
     "sort_order": 60,
-    "updated_at": "2026-12-13T00:00:00.000Z"
+    "updated_at": "2026-12-13T00:00:00.000Z",
+    "en": {
+      "title": "Skills & tools"
+    }
   },
   {
     "key": "contact",
-    "title": "Contact",
+    "title": "Kontak",
     "published": true,
     "sort_order": 70,
-    "updated_at": "2026-12-13T00:00:00.000Z"
+    "updated_at": "2026-12-13T00:00:00.000Z",
+    "en": {
+      "title": "Contact"
+    }
   }
 ]

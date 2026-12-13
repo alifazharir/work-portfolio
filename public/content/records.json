@@ -3,22 +3,22 @@
     {
       "id": "00000000-0000-4000-8000-000000000001",
       "tags": [
-        "Insurance risk",
-        "Actuarial modeling",
-        "Survival analysis"
+        "Risiko asuransi",
+        "Pemodelan aktuaria",
+        "Analisis survival"
       ],
       "title": "Alif Azhari",
       "period": "",
       "status": "",
       "artwork": "grid",
       "details": [
-        "At IndonesiaRe, Alif supports the Group Pricing Life & Health team by checking and analyzing reinsurance pricing data in Excel, Python and R.",
-        "Previous internships included reviewing claims at BPJS Kesehatan and modeling land prices from spatial data at the Ministry of Finance.",
-        "His research explores how age groups affect breast cancer survival analysis. At Universitas Hasanuddin, he also taught calculus, risk modeling and stochastic processes.",
-        "Campus activities include the Mathematics Consultation Center and the Hasanuddin English Debate Society."
+        "Di IndonesiaRe, Alif membantu tim Group Pricing Life & Health memeriksa dan menganalisis data untuk penetapan premi reasuransi dengan Excel, Python, dan R.",
+        "Pengalaman magang sebelumnya mencakup pemeriksaan berkas klaim di BPJS Kesehatan serta pemodelan harga tanah dengan data spasial di Kementerian Keuangan.",
+        "Risetnya berfokus pada pengaruh pengelompokan usia terhadap analisis survival pasien kanker payudara. Di Universitas Hasanuddin, Alif juga mendampingi perkuliahan kalkulus, pemodelan risiko, dan proses stokastik.",
+        "Kegiatan kampus meliputi Pusat Konsultasi Matematika dan Hasanuddin English Debate Society."
       ],
-      "summary": "Actuarial Science undergraduate at Universitas Hasanuddin with experience in life and health reinsurance pricing, claims and statistical modeling.",
-      "category": "Undergraduate portfolio",
+      "summary": "Mahasiswa Ilmu Aktuaria Universitas Hasanuddin dengan pengalaman di bidang penetapan premi reasuransi jiwa dan kesehatan, klaim, serta pemodelan statistik.",
+      "category": "Portofolio mahasiswa",
       "demo_url": "",
       "featured": false,
       "link_url": "",
@@ -32,7 +32,22 @@
       "sort_order": 10,
       "updated_at": "2026-12-13T00:00:00.000Z",
       "section_key": "about",
-      "short_title": ""
+      "short_title": "",
+      "en": {
+        "category": "Undergraduate portfolio",
+        "summary": "Actuarial Science undergraduate at Universitas Hasanuddin with experience in life and health reinsurance pricing, claims and statistical modeling.",
+        "details": [
+          "At IndonesiaRe, Alif supports the Group Pricing Life & Health team by checking and analyzing reinsurance pricing data in Excel, Python and R.",
+          "Previous internships included reviewing claims at BPJS Kesehatan and modeling land prices from spatial data at the Ministry of Finance.",
+          "His research explores how age groups affect breast cancer survival analysis. At Universitas Hasanuddin, he also taught calculus, risk modeling and stochastic processes.",
+          "Campus activities include the Mathematics Consultation Center and the Hasanuddin English Debate Society."
+        ],
+        "tags": [
+          "Insurance risk",
+          "Actuarial modeling",
+          "Survival analysis"
+        ]
+      }
     }
   ],
   "education": [
@@ -40,12 +55,12 @@
       "id": "00000000-0000-4000-8000-000000000002",
       "tags": [],
       "title": "S1 Ilmu Aktuaria",
-      "period": "August 2023 – present",
-      "status": "Ongoing",
+      "period": "Agustus 2023 – sekarang",
+      "status": "Sedang berlangsung",
       "artwork": "grid",
       "details": [],
       "summary": "",
-      "category": "Education",
+      "category": "Pendidikan",
       "demo_url": "",
       "featured": false,
       "link_url": "",
@@ -59,19 +74,24 @@
       "sort_order": 10,
       "updated_at": "2026-12-13T00:00:00.000Z",
       "section_key": "about",
-      "short_title": ""
+      "short_title": "",
+      "en": {
+        "category": "Education",
+        "period": "August 2023 – present",
+        "status": "Ongoing"
+      }
     },
     {
       "id": "50000000-0000-4000-8000-000000000004",
       "section_key": "about",
-      "title": "Mathematics and Natural Sciences",
+      "title": "Matematika dan Ilmu Pengetahuan Alam",
       "short_title": "",
       "subtitle": "SMAN 1 Soppeng",
-      "category": "Education",
-      "period": "July 2020 – June 2023",
+      "category": "Pendidikan",
+      "period": "Juli 2020 – Juni 2023",
       "location": "",
-      "status": "Completed",
-      "summary": "Student council, English Club and National OSIS Forum X.",
+      "status": "Selesai",
+      "summary": "OSIS, English Club, dan Forum OSIS Nasional X.",
       "details": [],
       "tags": [],
       "highlight": "91.83 / 100",
@@ -85,28 +105,36 @@
       "published": true,
       "sort_order": 20,
       "updated_at": "2026-12-13T00:00:00.000Z",
-      "highlight_label": "Grade"
+      "highlight_label": "Nilai",
+      "en": {
+        "title": "Mathematics and Natural Sciences",
+        "category": "Education",
+        "period": "July 2020 – June 2023",
+        "status": "Completed",
+        "summary": "Student council, English Club and National OSIS Forum X.",
+        "highlight_label": "Grade"
+      }
     }
   ],
   "experiences": [
     {
       "id": "00000000-0000-4000-8000-000000000006",
       "tags": [
-        "Claims",
+        "Klaim",
         "Excel",
         "Google Sheets"
       ],
       "title": "Claim Intern",
-      "period": "February – June 2026",
-      "status": "Completed",
+      "period": "Februari – Juni 2026",
+      "status": "Selesai",
       "artwork": "grid",
       "details": [
-        "Checked 30+ claim files per day for document completeness before verification.",
-        "Compiled hospital and primary care claims and helped verify participant data in Excel and Google Sheets.",
-        "Provided technical support to the BPJS Kesehatan anti-fraud team."
+        "Memeriksa kelengkapan lebih dari 30 berkas klaim per hari sebelum verifikasi.",
+        "Merekap klaim rumah sakit dan FKTP serta membantu verifikasi data peserta dengan Excel dan Google Sheets.",
+        "Memberikan dukungan teknis kepada tim anti-fraud BPJS Kesehatan."
       ],
-      "summary": "Supported claim verification for hospitals and first-level healthcare facilities.",
-      "category": "Internship",
+      "summary": "Membantu verifikasi klaim rumah sakit dan fasilitas kesehatan tingkat pertama.",
+      "category": "Magang",
       "demo_url": "",
       "featured": true,
       "link_url": "",
@@ -122,26 +150,49 @@
       "section_key": "experience",
       "short_title": "",
       "start_month": "2026-02",
-      "institution_logo": "bpjs.svg"
+      "institution_logo": "bpjs.svg",
+      "gallery": [
+        {
+          "path": "media/bpjs.jpg",
+          "caption": "Sertifikat magang BPJS Kesehatan",
+          "caption_en": "BPJS Kesehatan internship certificate"
+        }
+      ],
+      "en": {
+        "category": "Internship",
+        "period": "February – June 2026",
+        "status": "Completed",
+        "summary": "Supported claim verification for hospitals and first-level healthcare facilities.",
+        "details": [
+          "Checked 30+ claim files per day for document completeness before verification.",
+          "Compiled hospital and primary care claims and helped verify participant data in Excel and Google Sheets.",
+          "Provided technical support to the BPJS Kesehatan anti-fraud team."
+        ],
+        "tags": [
+          "Claims",
+          "Excel",
+          "Google Sheets"
+        ]
+      }
     },
     {
       "id": "00000000-0000-4000-8000-000000000007",
       "tags": [
         "R",
-        "Stochastic processes",
-        "Teaching"
+        "Proses stokastik",
+        "Pengajaran"
       ],
       "title": "Stochastic Lab Assistant",
-      "period": "April – June 2026",
-      "status": "Completed",
+      "period": "April – Juni 2026",
+      "status": "Selesai",
       "artwork": "grid",
       "details": [
-        "Supported 70 students across two classes.",
-        "Led 10 sessions linking theory with R syntax.",
-        "Assessed 140 student practical submissions."
+        "Mendampingi 70 mahasiswa dalam dua kelas.",
+        "Memimpin 10 sesi yang menghubungkan teori dengan sintaks R.",
+        "Menilai 140 hasil praktikum mahasiswa."
       ],
-      "summary": "Helped undergraduates connect stochastic process theory to practical work in R.",
-      "category": "Part-time",
+      "summary": "Mendampingi mahasiswa menerapkan teori proses stokastik menggunakan R.",
+      "category": "Paruh waktu",
       "demo_url": "",
       "featured": false,
       "link_url": "",
@@ -161,32 +212,50 @@
       "gallery": [
         {
           "path": "media/class-theory.jpg",
-          "caption": "Explaining stochastic processes at the whiteboard"
+          "caption": "Penjelasan teori proses stokastik di papan tulis",
+          "caption_en": "Explaining stochastic processes at the whiteboard"
         },
         {
           "path": "media/class-r.jpg",
-          "caption": "R programming lab at Universitas Hasanuddin"
+          "caption": "Praktikum R di Universitas Hasanuddin",
+          "caption_en": "R programming lab at Universitas Hasanuddin"
         }
-      ]
+      ],
+      "en": {
+        "category": "Part-time",
+        "period": "April – June 2026",
+        "status": "Completed",
+        "summary": "Helped undergraduates connect stochastic process theory to practical work in R.",
+        "details": [
+          "Supported 70 students across two classes.",
+          "Led 10 sessions linking theory with R syntax.",
+          "Assessed 140 student practical submissions."
+        ],
+        "tags": [
+          "R",
+          "Stochastic processes",
+          "Teaching"
+        ]
+      }
     },
     {
       "id": "00000000-0000-4000-8000-000000000008",
       "tags": [
-        "Calculus",
-        "Risk modeling",
-        "Teaching"
+        "Kalkulus",
+        "Pemodelan risiko",
+        "Pengajaran"
       ],
       "title": "Mathematics Lecturer Assistant",
-      "period": "August – December 2025",
-      "status": "Completed",
+      "period": "Agustus – Desember 2025",
+      "status": "Selesai",
       "artwork": "grid",
       "details": [
-        "Worked with 110 students in two classes.",
-        "Led 30 sessions on analytical reasoning and structured problem solving.",
-        "Evaluated more than 300 assignments and examinations."
+        "Mendampingi 110 mahasiswa dalam dua kelas.",
+        "Memimpin 30 sesi penalaran analitis dan pemecahan masalah terstruktur.",
+        "Menilai lebih dari 300 tugas dan ujian."
       ],
-      "summary": "Taught calculus, algebra and risk modeling, including limits and derivatives.",
-      "category": "Part-time",
+      "summary": "Mendampingi perkuliahan kalkulus, aljabar, dan pemodelan risiko, termasuk materi limit dan turunan.",
+      "category": "Paruh waktu",
       "demo_url": "",
       "featured": false,
       "link_url": "",
@@ -202,7 +271,23 @@
       "section_key": "experience",
       "short_title": "",
       "start_month": "2025-08",
-      "institution_logo": "unhas.png"
+      "institution_logo": "unhas.png",
+      "en": {
+        "category": "Part-time",
+        "period": "August – December 2025",
+        "status": "Completed",
+        "summary": "Taught calculus, algebra and risk modeling, including limits and derivatives.",
+        "details": [
+          "Worked with 110 students in two classes.",
+          "Led 30 sessions on analytical reasoning and structured problem solving.",
+          "Evaluated more than 300 assignments and examinations."
+        ],
+        "tags": [
+          "Calculus",
+          "Risk modeling",
+          "Teaching"
+        ]
+      }
     },
     {
       "id": "50000000-0000-4000-8000-000000000005",
@@ -210,21 +295,21 @@
       "title": "Group Pricing L&H Intern",
       "short_title": "",
       "subtitle": "IndonesiaRe",
-      "category": "Internship",
-      "period": "October 2026 – present",
-      "location": "Central Jakarta",
-      "status": "Ongoing",
-      "summary": "Supported the Group Pricing Life & Health team in setting reinsurance premiums.",
+      "category": "Magang",
+      "period": "Oktober 2026 – sekarang",
+      "location": "Jakarta Pusat",
+      "status": "Sedang berlangsung",
+      "summary": "Mendukung tim Group Pricing Life & Health dalam penetapan premi reasuransi.",
       "details": [
-        "Cleaned and validated pricing data and kept the team’s databases up to date.",
-        "Used Excel, Python and R to process data and streamline recurring analyses.",
-        "Prepared preliminary analyses for pricing reports."
+        "Membersihkan dan memvalidasi data untuk perhitungan premi serta memperbarui basis data tim.",
+        "Mengolah data dengan Excel, Python, dan R untuk mempercepat analisis rutin.",
+        "Menyusun analisis awal untuk laporan penetapan premi."
       ],
       "tags": [
         "Excel",
         "Python",
         "R",
-        "Reinsurance"
+        "Reasuransi"
       ],
       "highlight": "",
       "link_url": "",
@@ -238,7 +323,25 @@
       "sort_order": 1,
       "updated_at": "2026-12-13T00:00:00.000Z",
       "start_month": "2026-10",
-      "institution_logo": "indonesia-re.jpg"
+      "institution_logo": "indonesia-re.svg",
+      "en": {
+        "category": "Internship",
+        "period": "October 2026 – present",
+        "location": "Central Jakarta",
+        "status": "Ongoing",
+        "summary": "Supported the Group Pricing Life & Health team in setting reinsurance premiums.",
+        "details": [
+          "Cleaned and validated pricing data and kept the team’s databases up to date.",
+          "Used Excel, Python and R to process data and streamline recurring analyses.",
+          "Prepared preliminary analyses for pricing reports."
+        ],
+        "tags": [
+          "Excel",
+          "Python",
+          "R",
+          "Reinsurance"
+        ]
+      }
     },
     {
       "id": "50000000-0000-4000-8000-000000000006",
@@ -246,20 +349,20 @@
       "title": "Valuation Intern",
       "short_title": "",
       "subtitle": "Direktorat Jenderal Kekayaan Negara, Kementerian Keuangan RI",
-      "category": "Internship",
-      "period": "September – October 2026",
+      "category": "Magang",
+      "period": "September – Oktober 2026",
       "location": "",
-      "status": "Completed",
-      "summary": "Assisted government appraisers with business and natural resource valuations.",
+      "status": "Selesai",
+      "summary": "Mendampingi penilai pemerintah dalam penilaian bisnis dan sumber daya alam.",
       "details": [
-        "Contributed to a total economic valuation of Bantimurung-Bulusaraung National Park.",
-        "Verified KPKNL data across South, Southeast and West Sulawesi.",
-        "Surveyed land prices and modeled them using geospatial data."
+        "Membantu menyusun laporan nilai ekonomi total Taman Nasional Bantimurung-Bulusaraung.",
+        "Memeriksa data KPKNL di Sulawesi Selatan, Sulawesi Tenggara, dan Sulawesi Barat.",
+        "Melakukan survei dan memodelkan harga tanah dengan data geospasial."
       ],
       "tags": [
-        "Valuation",
-        "Spatial analysis",
-        "Machine learning"
+        "Penilaian aset",
+        "Analisis spasial",
+        "Pembelajaran mesin"
       ],
       "highlight": "",
       "link_url": "",
@@ -277,21 +380,41 @@
       "gallery": [
         {
           "path": "media/ministry.jpg",
-          "caption": "Alif at the DJKN regional office"
+          "caption": "Alif di kantor wilayah DJKN",
+          "caption_en": "Alif at the DJKN regional office"
         },
         {
           "path": "media/dj4.jpg",
-          "caption": "Valuation team meeting at DJKN"
+          "caption": "Rapat tim penilaian di DJKN",
+          "caption_en": "Valuation team meeting at DJKN"
         },
         {
           "path": "media/dj2.jpg",
-          "caption": "Closing the DJKN internship"
+          "caption": "Penutupan magang di DJKN",
+          "caption_en": "Closing the DJKN internship"
         },
         {
           "path": "media/dj3.jpg",
-          "caption": "Fellow interns at DJKN"
+          "caption": "Bersama rekan magang di DJKN",
+          "caption_en": "Fellow interns at DJKN"
         }
-      ]
+      ],
+      "en": {
+        "category": "Internship",
+        "period": "September – October 2026",
+        "status": "Completed",
+        "summary": "Assisted government appraisers with business and natural resource valuations.",
+        "details": [
+          "Contributed to a total economic valuation of Bantimurung-Bulusaraung National Park.",
+          "Verified KPKNL data across South, Southeast and West Sulawesi.",
+          "Surveyed land prices and modeled them using geospatial data."
+        ],
+        "tags": [
+          "Valuation",
+          "Spatial analysis",
+          "Machine learning"
+        ]
+      }
     }
   ],
   "projects": [
@@ -302,16 +425,16 @@
         "Google Sheets"
       ],
       "title": "Findes Lasiwala App",
-      "period": "February 2026",
-      "status": "Developed",
+      "period": "Februari 2026",
+      "status": "Telah dikembangkan",
       "artwork": "finance",
       "details": [
-        "Built a financial transaction application using AppSheet and Google Sheets formulas.",
-        "Designed digital input forms and automated the calculations that feed the financial statistics dashboard.",
-        "The village received the application on 10 February 2026."
+        "Membangun aplikasi transaksi keuangan menggunakan AppSheet dan rumus Google Sheets.",
+        "Merancang formulir digital dan mengotomatiskan perhitungan statistik keuangan pada dasbor.",
+        "Pemerintah Desa Lasiwala menerima aplikasi pada 10 Februari 2026."
       ],
-      "summary": "A financial dashboard connecting digital transaction forms to live reporting through automated calculations.",
-      "category": "Applied project",
+      "summary": "Dasbor keuangan yang menghubungkan formulir transaksi digital dengan laporan terkini melalui perhitungan otomatis.",
+      "category": "Proyek terapan",
       "demo_url": "",
       "featured": true,
       "link_url": "",
@@ -329,36 +452,50 @@
       "gallery": [
         {
           "path": "media/findes-dashboard.jpg",
-          "caption": "Live dashboard"
+          "caption": "Dasbor keuangan",
+          "caption_en": "Live dashboard"
         },
         {
           "path": "media/findes-item.jpg",
-          "caption": "Expense details"
+          "caption": "Rincian pengeluaran",
+          "caption_en": "Expense details"
         },
         {
           "path": "media/findes-logo.jpg",
-          "caption": "FINDES app icon"
+          "caption": "Ikon aplikasi FINDES",
+          "caption_en": "FINDES app icon"
         }
-      ]
+      ],
+      "en": {
+        "category": "Applied project",
+        "period": "February 2026",
+        "status": "Developed",
+        "summary": "A financial dashboard connecting digital transaction forms to live reporting through automated calculations.",
+        "details": [
+          "Built a financial transaction application using AppSheet and Google Sheets formulas.",
+          "Designed digital input forms and automated the calculations that feed the financial statistics dashboard.",
+          "The village received the application on 10 February 2026."
+        ]
+      }
     },
     {
       "id": "50000000-0000-4000-8000-000000000008",
       "section_key": "work",
-      "title": "Geospatial modeling of land prices in Makassar",
-      "short_title": "Mapping land prices",
+      "title": "Pemodelan geospasial harga tanah di Makassar",
+      "short_title": "Pemetaan harga tanah",
       "subtitle": "DJKN · Kementerian Keuangan RI",
-      "category": "Applied project",
-      "period": "September – October 2026",
+      "category": "Proyek terapan",
+      "period": "September – Oktober 2026",
       "location": "",
       "status": "",
-      "summary": "A land price prediction model using spatial data from three sources.",
+      "summary": "Model prediksi harga tanah yang memadukan data spasial dari tiga sumber.",
       "details": [
-        "Combined OpenStreetMap data with disaster data from BNPB and records from the Makassar City Government.",
-        "Applied spatial analysis and machine learning during the DJKN valuation internship."
+        "Menggabungkan data OpenStreetMap, data kebencanaan BNPB, dan data Pemerintah Kota Makassar.",
+        "Menerapkan analisis spasial dan pembelajaran mesin selama magang penilaian di DJKN."
       ],
       "tags": [
-        "Spatial analysis",
-        "Machine learning"
+        "Analisis spasial",
+        "Pembelajaran mesin"
       ],
       "highlight": "",
       "link_url": "https://www.linkedin.com/feed/update/urn:li:activity:7522316127012835328/",
@@ -374,32 +511,50 @@
       "gallery": [
         {
           "path": "media/dj4.jpg",
-          "caption": "Valuation team meeting at DJKN"
+          "caption": "Rapat tim penilaian di DJKN",
+          "caption_en": "Valuation team meeting at DJKN"
         },
         {
           "path": "media/ministry.jpg",
-          "caption": "Alif at the DJKN regional office"
+          "caption": "Alif di kantor wilayah DJKN",
+          "caption_en": "Alif at the DJKN regional office"
         }
       ],
-      "link_label": "View LinkedIn post"
+      "link_label": "Lihat unggahan LinkedIn",
+      "en": {
+        "title": "Geospatial modeling of land prices in Makassar",
+        "short_title": "Mapping land prices",
+        "category": "Applied project",
+        "period": "September – October 2026",
+        "summary": "A land price prediction model using spatial data from three sources.",
+        "details": [
+          "Combined OpenStreetMap data with disaster data from BNPB and records from the Makassar City Government.",
+          "Applied spatial analysis and machine learning during the DJKN valuation internship."
+        ],
+        "tags": [
+          "Spatial analysis",
+          "Machine learning"
+        ],
+        "link_label": "View LinkedIn post"
+      }
     },
     {
       "id": "50000000-0000-4000-8000-000000000009",
       "section_key": "work",
-      "title": "Past service liability and actuarial gains and losses in a pension fund",
-      "short_title": "Pension fund simulation",
+      "title": "Liabilitas masa kerja lalu serta keuntungan dan kerugian aktuaria pada dana pensiun",
+      "short_title": "Simulasi dana pensiun",
       "subtitle": "Universitas Hasanuddin",
-      "category": "Applied project",
-      "period": "November – December 2025",
+      "category": "Proyek terapan",
+      "period": "November – Desember 2025",
       "location": "",
       "status": "",
-      "summary": "A simulation of pension obligations using the Aggregate Entry Age Normal method.",
+      "summary": "Simulasi kewajiban dana pensiun dengan metode Aggregate Entry Age Normal.",
       "details": [
-        "Calculated total normal cost and total actuarial liability.",
-        "Estimated past service liability and projected actuarial gains and losses as the fund’s obligations changed."
+        "Menghitung total biaya normal dan total liabilitas aktuaria.",
+        "Menghitung liabilitas masa kerja lalu dan memproyeksikan keuntungan serta kerugian aktuaria akibat perubahan kewajiban dana pensiun."
       ],
       "tags": [
-        "Pension funds",
+        "Dana pensiun",
         "AEAN"
       ],
       "highlight": "",
@@ -412,27 +567,42 @@
       "featured": false,
       "published": true,
       "sort_order": 50,
-      "updated_at": "2026-12-13T00:00:00.000Z"
+      "updated_at": "2026-12-13T00:00:00.000Z",
+      "en": {
+        "title": "Past service liability and actuarial gains and losses in a pension fund",
+        "short_title": "Pension fund simulation",
+        "category": "Applied project",
+        "period": "November – December 2025",
+        "summary": "A simulation of pension obligations using the Aggregate Entry Age Normal method.",
+        "details": [
+          "Calculated total normal cost and total actuarial liability.",
+          "Estimated past service liability and projected actuarial gains and losses as the fund’s obligations changed."
+        ],
+        "tags": [
+          "Pension funds",
+          "AEAN"
+        ]
+      }
     },
     {
       "id": "50000000-0000-4000-8000-000000000010",
       "section_key": "work",
-      "title": "Physical inactivity and cardiovascular risk in Indonesia",
-      "short_title": "Cardiovascular risk",
+      "title": "Kurangnya aktivitas fisik dan risiko penyakit kardiovaskular di Indonesia",
+      "short_title": "Risiko kardiovaskular",
       "subtitle": "SATRIA DATA 2025",
-      "category": "Applied project",
-      "period": "July – September 2025",
+      "category": "Proyek terapan",
+      "period": "Juli – September 2025",
       "location": "",
       "status": "",
-      "summary": "An infographic on physical activity and cardiovascular disease across Indonesian provinces.",
+      "summary": "Infografik tentang aktivitas fisik dan penyakit kardiovaskular di berbagai provinsi Indonesia.",
       "details": [
-        "Forecast cardiovascular mortality and used path analysis to study physical inactivity, obesity and disease.",
-        "Grouped provinces with Affinity Propagation using activity and disease prevalence indicators.",
-        "Translated the findings into a public campaign encouraging physical activity."
+        "Meramalkan angka kematian akibat penyakit kardiovaskular dan mengkaji hubungan antara aktivitas fisik, obesitas, dan penyakit dengan analisis jalur.",
+        "Mengelompokkan provinsi dengan Affinity Propagation berdasarkan indikator aktivitas fisik dan prevalensi penyakit.",
+        "Mengolah hasil analisis menjadi kampanye untuk mendorong masyarakat lebih aktif bergerak."
       ],
       "tags": [
-        "Path analysis",
-        "Time series"
+        "Analisis jalur",
+        "Deret waktu"
       ],
       "highlight": "",
       "link_url": "https://www.linkedin.com/feed/update/urn:li:activity:7499315178094678017/",
@@ -448,34 +618,53 @@
       "gallery": [
         {
           "path": "media/cvd.jpg",
-          "caption": "SATRIA DATA 2025 infographic"
+          "caption": "Infografik SATRIA DATA 2025",
+          "caption_en": "SATRIA DATA 2025 infographic"
         },
         {
           "path": "media/cvd-essay.png",
-          "caption": "Opening page of the essay"
+          "caption": "Halaman awal esai",
+          "caption_en": "Opening page of the essay"
         }
       ],
-      "link_label": "View LinkedIn post"
+      "link_label": "Lihat unggahan LinkedIn",
+      "en": {
+        "title": "Physical inactivity and cardiovascular risk in Indonesia",
+        "short_title": "Cardiovascular risk",
+        "category": "Applied project",
+        "period": "July – September 2025",
+        "summary": "An infographic on physical activity and cardiovascular disease across Indonesian provinces.",
+        "details": [
+          "Forecast cardiovascular mortality and used path analysis to study physical inactivity, obesity and disease.",
+          "Grouped provinces with Affinity Propagation using activity and disease prevalence indicators.",
+          "Translated the findings into a public campaign encouraging physical activity."
+        ],
+        "tags": [
+          "Path analysis",
+          "Time series"
+        ],
+        "link_label": "View LinkedIn post"
+      }
     },
     {
       "id": "50000000-0000-4000-8000-000000000011",
       "section_key": "work",
-      "title": "Efficiency of Islamic reinsurance companies in Indonesia ahead of the spin-off",
-      "short_title": "Islamic reinsurance efficiency",
+      "title": "Efisiensi perusahaan reasuransi syariah di Indonesia menjelang pemisahan unit usaha",
+      "short_title": "Efisiensi reasuransi syariah",
       "subtitle": "Universitas Hasanuddin",
-      "category": "Applied project",
-      "period": "May – June 2025",
+      "category": "Proyek terapan",
+      "period": "Mei – Juni 2025",
       "location": "",
       "status": "",
-      "summary": "A comparison of operating efficiency at Reindo, Nasre and Marein from 2020 to 2024.",
+      "summary": "Perbandingan efisiensi operasional Reindo, Nasre, dan Marein selama 2020–2024.",
       "details": [
-        "Applied the CCR model of Data Envelopment Analysis with an intermediation approach.",
-        "Compared total assets and general expenses with profit and operating income using Benchmarking and deaR in RStudio."
+        "Menerapkan Data Envelopment Analysis model CCR dengan pendekatan intermediasi.",
+        "Membandingkan total aset dan beban umum dengan laba dan pendapatan operasional menggunakan paket Benchmarking dan deaR di RStudio."
       ],
       "tags": [
         "RStudio",
         "DEA",
-        "Reinsurance"
+        "Reasuransi"
       ],
       "highlight": "",
       "link_url": "",
@@ -487,25 +676,41 @@
       "featured": false,
       "published": true,
       "sort_order": 70,
-      "updated_at": "2026-12-13T00:00:00.000Z"
+      "updated_at": "2026-12-13T00:00:00.000Z",
+      "en": {
+        "title": "Efficiency of Islamic reinsurance companies in Indonesia ahead of the spin-off",
+        "short_title": "Islamic reinsurance efficiency",
+        "category": "Applied project",
+        "period": "May – June 2025",
+        "summary": "A comparison of operating efficiency at Reindo, Nasre and Marein from 2020 to 2024.",
+        "details": [
+          "Applied the CCR model of Data Envelopment Analysis with an intermediation approach.",
+          "Compared total assets and general expenses with profit and operating income using Benchmarking and deaR in RStudio."
+        ],
+        "tags": [
+          "RStudio",
+          "DEA",
+          "Reinsurance"
+        ]
+      }
     },
     {
       "id": "50000000-0000-4000-8000-000000000012",
       "section_key": "work",
-      "title": "Predicting used car prices in Great Britain with log-linear regression",
-      "short_title": "Used car prices",
+      "title": "Prediksi harga mobil bekas di Britania Raya dengan regresi log-linear",
+      "short_title": "Harga mobil bekas",
       "subtitle": "Universitas Hasanuddin",
-      "category": "Applied project",
+      "category": "Proyek terapan",
       "period": "November 2024",
       "location": "",
       "status": "",
-      "summary": "An analysis of mileage and price across 17,965 used car records.",
+      "summary": "Analisis hubungan jarak tempuh dan harga berdasarkan 17.965 data mobil bekas.",
       "details": [
-        "Explored nine variables and imputed 2,153 missing tax values with predictive mean matching.",
-        "Modeled price as a function of mileage and presented the team’s findings in a business context."
+        "Mengeksplorasi sembilan variabel dan mengisi 2.153 nilai pajak yang hilang dengan metode predictive mean matching.",
+        "Memodelkan harga berdasarkan jarak tempuh dan mempresentasikan temuan tim dalam konteks bisnis."
       ],
       "tags": [
-        "Regression analysis",
+        "Analisis regresi",
         "EDA"
       ],
       "highlight": "",
@@ -522,29 +727,44 @@
       "gallery": [
         {
           "path": "media/car-slide.jpg",
-          "caption": "Cover of the team presentation"
+          "caption": "Sampul presentasi tim",
+          "caption_en": "Cover of the team presentation"
         }
-      ]
+      ],
+      "en": {
+        "title": "Predicting used car prices in Great Britain with log-linear regression",
+        "short_title": "Used car prices",
+        "category": "Applied project",
+        "summary": "An analysis of mileage and price across 17,965 used car records.",
+        "details": [
+          "Explored nine variables and imputed 2,153 missing tax values with predictive mean matching.",
+          "Modeled price as a function of mileage and presented the team’s findings in a business context."
+        ],
+        "tags": [
+          "Regression analysis",
+          "EDA"
+        ]
+      }
     },
     {
       "id": "50000000-0000-4000-8000-000000000013",
       "section_key": "work",
-      "title": "Forecasting Indonesian GDP with ARIMA, double exponential smoothing and a hybrid model",
-      "short_title": "Forecasting Indonesia’s GDP",
+      "title": "Peramalan PDB Indonesia dengan ARIMA, pemulusan eksponensial ganda, dan model gabungan",
+      "short_title": "Peramalan PDB Indonesia",
       "subtitle": "Universitas Hasanuddin",
-      "category": "Applied project",
-      "period": "October 2024",
+      "category": "Proyek terapan",
+      "period": "Oktober 2024",
       "location": "",
       "status": "",
-      "summary": "Three forecasts compared using quarterly GDP data from early 2010 through mid-2024.",
+      "summary": "Perbandingan tiga model peramalan menggunakan data PDB triwulanan dari awal 2010 hingga pertengahan 2024.",
       "details": [
-        "Compared ARIMA and double exponential smoothing with a hybrid that averaged both forecasts.",
-        "ARIMA gave the most accurate forecasts in this comparison."
+        "Membandingkan ARIMA dan pemulusan eksponensial ganda dengan model gabungan yang merata-ratakan hasil keduanya.",
+        "Dalam perbandingan ini, ARIMA menghasilkan ramalan paling akurat."
       ],
       "tags": [
         "ARIMA",
         "DES",
-        "Time series"
+        "Deret waktu"
       ],
       "highlight": "",
       "link_url": "",
@@ -556,34 +776,50 @@
       "featured": false,
       "published": true,
       "sort_order": 90,
-      "updated_at": "2026-12-13T00:00:00.000Z"
+      "updated_at": "2026-12-13T00:00:00.000Z",
+      "en": {
+        "title": "Forecasting Indonesian GDP with ARIMA, double exponential smoothing and a hybrid model",
+        "short_title": "Forecasting Indonesia’s GDP",
+        "category": "Applied project",
+        "period": "October 2024",
+        "summary": "Three forecasts compared using quarterly GDP data from early 2010 through mid-2024.",
+        "details": [
+          "Compared ARIMA and double exponential smoothing with a hybrid that averaged both forecasts.",
+          "ARIMA gave the most accurate forecasts in this comparison."
+        ],
+        "tags": [
+          "ARIMA",
+          "DES",
+          "Time series"
+        ]
+      }
     }
   ],
   "publications": [
     {
       "id": "00000000-0000-4000-8000-000000000003",
       "tags": [
-        "Survival analysis",
-        "Machine learning"
+        "Analisis survival",
+        "Pembelajaran mesin"
       ],
       "title": "Implications of Age-Based Clustering for Survival and Relapse-Free Analysis in METABRIC Breast Cancer",
-      "period": "27 December 2025",
-      "status": "Published",
+      "period": "27 Desember 2025",
+      "status": "Terbit",
       "artwork": "survival",
       "details": [
-        "Co-authored with Mauliddin in ZERO: Jurnal Sains, Matematika dan Terapan.",
-        "Used R to cluster patients by age with k-medoids and fit Cox models for survival and relapse-free time.",
-        "Compared how well each group met the proportional hazards assumption and studied tumor size and positive lymph nodes.",
-        "Presented at the Mathematical Sciences and Statistics Seminar (MSSS2026), Universiti Putra Malaysia."
+        "Ditulis bersama Mauliddin dan diterbitkan di ZERO: Jurnal Sains, Matematika dan Terapan.",
+        "Menggunakan R untuk mengelompokkan pasien menurut usia dengan k-medoids dan menyusun model Cox untuk waktu bertahan hidup serta waktu bebas kekambuhan.",
+        "Membandingkan pemenuhan asumsi hazard proporsional antarkelompok serta meneliti ukuran tumor dan jumlah kelenjar getah bening positif.",
+        "Dipresentasikan pada Mathematical Sciences and Statistics Seminar (MSSS2026), Universiti Putra Malaysia."
       ],
-      "summary": "How age-based clustering shapes survival and relapse-free analysis in the METABRIC breast cancer dataset.",
-      "category": "Research article",
+      "summary": "Studi tentang pengaruh pengelompokan usia terhadap analisis survival dan bebas kekambuhan pada data kanker payudara METABRIC.",
+      "category": "Artikel penelitian",
       "demo_url": "",
       "featured": true,
       "link_url": "https://jurnal.uinsu.ac.id/index.php/zero/article/view/26030",
       "location": "",
       "repo_url": "",
-      "subtitle": "First author · ZERO, Vol. 9, No. 3 · SINTA 2",
+      "subtitle": "Penulis pertama · ZERO, Vol. 9, No. 3 · SINTA 2",
       "file_path": "",
       "highlight": "SINTA 2",
       "published": true,
@@ -591,41 +827,62 @@
       "sort_order": 10,
       "updated_at": "2026-12-13T00:00:00.000Z",
       "section_key": "work",
-      "short_title": "Age-based survival analysis",
-      "link_label": "Read the article",
+      "short_title": "Analisis survival menurut kelompok usia",
+      "link_label": "Baca artikel",
       "gallery": [
         {
           "path": "media/msss2.jpg",
-          "caption": "MSSS 2026 seminar session"
+          "caption": "Sesi seminar MSSS 2026",
+          "caption_en": "MSSS 2026 seminar session"
         },
         {
           "path": "media/presenter.jpg",
-          "caption": "MSSS 2026 presenter certificate"
+          "caption": "Sertifikat Presenter MSSS 2026",
+          "caption_en": "MSSS 2026 presenter certificate"
         }
-      ]
+      ],
+      "en": {
+        "short_title": "Age-based survival analysis",
+        "subtitle": "First author · ZERO, Vol. 9, No. 3 · SINTA 2",
+        "category": "Research article",
+        "period": "27 December 2025",
+        "status": "Published",
+        "summary": "How age-based clustering shapes survival and relapse-free analysis in the METABRIC breast cancer dataset.",
+        "details": [
+          "Co-authored with Mauliddin in ZERO: Jurnal Sains, Matematika dan Terapan.",
+          "Used R to cluster patients by age with k-medoids and fit Cox models for survival and relapse-free time.",
+          "Compared how well each group met the proportional hazards assumption and studied tumor size and positive lymph nodes.",
+          "Presented at the Mathematical Sciences and Statistics Seminar (MSSS2026), Universiti Putra Malaysia."
+        ],
+        "tags": [
+          "Survival analysis",
+          "Machine learning"
+        ],
+        "link_label": "Read the article"
+      }
     },
     {
       "id": "00000000-0000-4000-8000-000000000004",
       "tags": [
         "Python",
-        "Time series"
+        "Deret waktu"
       ],
-      "title": "Forecasting ASEAN stock markets",
+      "title": "Peramalan pasar saham ASEAN",
       "period": "",
-      "status": "Manuscript drafted",
+      "status": "Draf naskah selesai",
       "artwork": "forecast",
       "details": [
-        "Compared Dynamic Spatio-Temporal Convolutional Network, Temporal Fusion Transformer, and Vector Autoregressive models.",
-        "Used Python to generate evaluation metrics and forecast plots, then prepared a research draft on the comparison."
+        "Membandingkan Dynamic Spatio-Temporal Convolutional Network, Temporal Fusion Transformer, dan Vector Autoregressive.",
+        "Menggunakan Python untuk menghitung metrik evaluasi dan membuat grafik peramalan, kemudian menyusun draf penelitian."
       ],
-      "summary": "A comparison of deep learning and autoregressive models for forecasting ASEAN stock markets.",
-      "category": "Research draft",
+      "summary": "Perbandingan model deep learning dan autoregresif untuk peramalan pasar saham ASEAN.",
+      "category": "Draf penelitian",
       "demo_url": "",
       "featured": false,
       "link_url": "",
       "location": "",
       "repo_url": "",
-      "subtitle": "Comparative modeling study",
+      "subtitle": "Studi perbandingan model",
       "file_path": "",
       "highlight": "",
       "published": true,
@@ -633,20 +890,36 @@
       "sort_order": 60,
       "updated_at": "2026-12-13T00:00:00.000Z",
       "section_key": "work",
-      "short_title": "ASEAN market forecasting"
+      "short_title": "Peramalan saham ASEAN",
+      "en": {
+        "title": "Forecasting ASEAN stock markets",
+        "short_title": "ASEAN market forecasting",
+        "subtitle": "Comparative modeling study",
+        "category": "Research draft",
+        "status": "Manuscript drafted",
+        "summary": "A comparison of deep learning and autoregressive models for forecasting ASEAN stock markets.",
+        "details": [
+          "Compared Dynamic Spatio-Temporal Convolutional Network, Temporal Fusion Transformer, and Vector Autoregressive models.",
+          "Used Python to generate evaluation metrics and forecast plots, then prepared a research draft on the comparison."
+        ],
+        "tags": [
+          "Python",
+          "Time series"
+        ]
+      }
     }
   ],
   "certifications": [
     {
       "id": "00000000-0000-4000-8000-000000000009",
       "tags": [],
-      "title": "CF1 Financial Mathematics",
-      "period": "3 July 2026",
-      "status": "Passed",
+      "title": "CF1 Matematika Keuangan",
+      "period": "3 Juli 2026",
+      "status": "Lulus",
       "artwork": "grid",
       "details": [],
-      "summary": "Passed the CF1 Matematika Keuangan examination.",
-      "category": "Professional exam",
+      "summary": "Lulus ujian CF1 Matematika Keuangan.",
+      "category": "Ujian Profesi",
       "demo_url": "",
       "featured": false,
       "link_url": "https://www.linkedin.com/in/alif-azhari-2b0188220/details/certifications/",
@@ -661,20 +934,28 @@
       "updated_at": "2026-12-13T00:00:00.000Z",
       "section_key": "recognition",
       "short_title": "PAI CF1",
-      "link_label": "Credentials on LinkedIn"
+      "link_label": "Sertifikasi di LinkedIn",
+      "en": {
+        "title": "CF1 Financial Mathematics",
+        "category": "Professional exam",
+        "period": "3 July 2026",
+        "status": "Passed",
+        "summary": "Passed the CF1 Matematika Keuangan examination.",
+        "link_label": "Credentials on LinkedIn"
+      }
     },
     {
       "id": "00000000-0000-4000-8000-000000000010",
       "tags": [],
-      "title": "Intensive Excel Bootcamp",
-      "period": "2–15 June 2026",
+      "title": "Pelatihan intensif Excel",
+      "period": "2–15 Juni 2026",
       "status": "",
       "artwork": "grid",
       "details": [
-        "Completed six online sessions and received an Expert assessment."
+        "Menyelesaikan enam sesi daring dengan hasil penilaian tingkat Expert."
       ],
-      "summary": "Studied PivotTables, XLOOKUP, VBA macros, data visualization and executive summaries.",
-      "category": "Training",
+      "summary": "Mempelajari PivotTable, XLOOKUP, makro VBA, visualisasi data, dan ringkasan eksekutif.",
+      "category": "Pelatihan",
       "demo_url": "",
       "featured": false,
       "link_url": "",
@@ -692,40 +973,19 @@
       "gallery": [
         {
           "path": "media/excel.jpg",
-          "caption": "KarirNex Excel certificate"
+          "caption": "Sertifikat Excel KarirNex",
+          "caption_en": "KarirNex Excel certificate"
         }
-      ]
-    },
-    {
-      "id": "50000000-0000-4000-8000-000000000014",
-      "section_key": "recognition",
-      "title": "Claims internship certificate",
-      "short_title": "",
-      "subtitle": "BPJS Kesehatan Cabang Makassar",
-      "category": "Internship",
-      "period": "15 June 2026",
-      "location": "",
-      "status": "",
-      "summary": "Completed a claims internship from 9 February to 12 June 2026.",
-      "details": [],
-      "tags": [],
-      "highlight": "",
-      "link_url": "",
-      "repo_url": "",
-      "demo_url": "",
-      "artwork": "grid",
-      "image_path": "",
-      "file_path": "",
-      "featured": false,
-      "published": true,
-      "sort_order": 30,
-      "updated_at": "2026-12-13T00:00:00.000Z",
-      "gallery": [
-        {
-          "path": "media/bpjs.jpg",
-          "caption": "BPJS Kesehatan internship certificate"
-        }
-      ]
+      ],
+      "en": {
+        "title": "Intensive Excel Bootcamp",
+        "category": "Training",
+        "period": "2–15 June 2026",
+        "summary": "Studied PivotTables, XLOOKUP, VBA macros, data visualization and executive summaries.",
+        "details": [
+          "Completed six online sessions and received an Expert assessment."
+        ]
+      }
     }
   ],
   "achievements": [
@@ -734,14 +994,14 @@
       "tags": [],
       "title": "Agrifest UB · Business Model Canvas Competition",
       "period": "14–15 November 2025",
-      "status": "Finalist",
+      "status": "Finalis",
       "artwork": "grid",
       "details": [
-        "Presented a product concept and prototype to judges and 100+ participants.",
-        "Designed the mock-up and logo used for the product sample and proposal."
+        "Mempresentasikan konsep dan prototipe produk kepada juri dan lebih dari 100 peserta.",
+        "Merancang mock-up dan logo untuk sampel produk serta proposal."
       ],
-      "summary": "Prepared a break-even and revenue analysis for a business proposal.",
-      "category": "Competition",
+      "summary": "Menyusun analisis titik impas dan sumber pendapatan untuk proposal bisnis.",
+      "category": "Kompetisi",
       "demo_url": "",
       "featured": false,
       "link_url": "https://www.linkedin.com/in/alif-azhari-2b0188220/details/honors/",
@@ -759,31 +1019,42 @@
       "gallery": [
         {
           "path": "media/agrifest-stage.jpg",
-          "caption": "QAVWELL team at the Agrifest final"
+          "caption": "Tim QAVWELL pada final Agrifest",
+          "caption_en": "QAVWELL team at the Agrifest final"
         }
       ],
-      "link_label": "Honors on LinkedIn"
+      "link_label": "Penghargaan di LinkedIn",
+      "en": {
+        "category": "Competition",
+        "status": "Finalist",
+        "summary": "Prepared a break-even and revenue analysis for a business proposal.",
+        "details": [
+          "Presented a product concept and prototype to judges and 100+ participants.",
+          "Designed the mock-up and logo used for the product sample and proposal."
+        ],
+        "link_label": "Honors on LinkedIn"
+      }
     },
     {
       "id": "00000000-0000-4000-8000-000000000012",
       "tags": [],
       "title": "Satria Data",
-      "period": "2024 and 2025",
-      "status": "Delegate",
+      "period": "2024 dan 2025",
+      "status": "Delegasi",
       "artwork": "grid",
       "details": [
-        "Processed 50+ datasets from 20+ national and international providers.",
-        "Applied 10+ statistical and machine learning methods.",
-        "Organized by Kementerian Pendidikan Tinggi, Sains, dan Teknologi."
+        "Mengolah lebih dari 50 dataset dari lebih dari 20 penyedia nasional dan internasional.",
+        "Menerapkan lebih dari 10 metode statistika dan pembelajaran mesin.",
+        "Diselenggarakan oleh Kementerian Pendidikan Tinggi, Sains, dan Teknologi."
       ],
-      "summary": "Led a competition team in data analysis and infographic design.",
-      "category": "Competition",
+      "summary": "Memimpin tim kompetisi dalam analisis data dan desain infografis.",
+      "category": "Kompetisi",
       "demo_url": "",
       "featured": false,
       "link_url": "https://www.linkedin.com/feed/update/urn:li:activity:7499315178094678017/",
       "location": "",
       "repo_url": "",
-      "subtitle": "Universitas Hasanuddin delegate",
+      "subtitle": "Delegasi Universitas Hasanuddin",
       "file_path": "",
       "highlight": "",
       "published": true,
@@ -792,13 +1063,27 @@
       "updated_at": "2026-12-13T00:00:00.000Z",
       "section_key": "achievements",
       "short_title": "",
-      "link_label": "View LinkedIn post",
+      "link_label": "Lihat unggahan LinkedIn",
       "gallery": [
         {
           "path": "media/cvd.jpg",
-          "caption": "SATRIA DATA 2025 infographic"
+          "caption": "Infografik SATRIA DATA 2025",
+          "caption_en": "SATRIA DATA 2025 infographic"
         }
-      ]
+      ],
+      "en": {
+        "subtitle": "Universitas Hasanuddin delegate",
+        "category": "Competition",
+        "period": "2024 and 2025",
+        "status": "Delegate",
+        "summary": "Led a competition team in data analysis and infographic design.",
+        "details": [
+          "Processed 50+ datasets from 20+ national and international providers.",
+          "Applied 10+ statistical and machine learning methods.",
+          "Organized by Kementerian Pendidikan Tinggi, Sains, dan Teknologi."
+        ],
+        "link_label": "View LinkedIn post"
+      }
     },
     {
       "id": "50000000-0000-4000-8000-000000000015",
@@ -806,11 +1091,11 @@
       "title": "Presenter at the Mathematical Sciences and Statistics Seminar",
       "short_title": "",
       "subtitle": "Universiti Putra Malaysia · MSSS 2026",
-      "category": "Conference",
-      "period": "26–28 January 2026",
+      "category": "Konferensi",
+      "period": "26–28 Januari 2026",
       "location": "",
       "status": "",
-      "summary": "Presented the METABRIC study on age-based clustering and breast cancer survival at MSSS 2026.",
+      "summary": "Mempresentasikan penelitian METABRIC tentang pengelompokan usia dan analisis survival pasien kanker payudara di MSSS 2026.",
       "details": [],
       "tags": [],
       "highlight": "",
@@ -827,28 +1112,36 @@
       "gallery": [
         {
           "path": "media/presenter.jpg",
-          "caption": "MSSS 2026 presenter certificate"
+          "caption": "Sertifikat Presenter MSSS 2026",
+          "caption_en": "MSSS 2026 presenter certificate"
         },
         {
           "path": "media/msss2.jpg",
-          "caption": "MSSS 2026 seminar session"
+          "caption": "Sesi seminar MSSS 2026",
+          "caption_en": "MSSS 2026 seminar session"
         }
       ],
-      "link_label": "View LinkedIn post"
+      "link_label": "Lihat unggahan LinkedIn",
+      "en": {
+        "category": "Conference",
+        "period": "26–28 January 2026",
+        "summary": "Presented the METABRIC study on age-based clustering and breast cancer survival at MSSS 2026.",
+        "link_label": "View LinkedIn post"
+      }
     },
     {
       "id": "50000000-0000-4000-8000-000000000016",
       "section_key": "achievements",
-      "title": "BALANCE 2025 Mentor",
+      "title": "Mentor BALANCE 2025",
       "short_title": "",
       "subtitle": "Universitas Hasanuddin",
-      "category": "Mentoring",
-      "period": "23 August – 20 September 2025",
+      "category": "Pendampingan",
+      "period": "23 Agustus – 20 September 2025",
       "location": "",
       "status": "",
-      "summary": "Mentored incoming students in the Basic Learning Skills, Character, and Creativity program.",
+      "summary": "Mendampingi mahasiswa baru melalui program Basic Learning Skills, Character, and Creativity.",
       "details": [
-        "Facilitated four sessions on study strategies, character development and creative problem solving during the transition to university."
+        "Memandu empat sesi tentang strategi belajar, pengembangan karakter, dan pemecahan masalah kreatif untuk membantu mahasiswa beradaptasi dengan dunia perkuliahan."
       ],
       "tags": [],
       "highlight": "",
@@ -862,19 +1155,29 @@
       "published": true,
       "sort_order": 50,
       "updated_at": "2026-12-13T00:00:00.000Z",
-      "link_label": "Honors on LinkedIn"
+      "link_label": "Penghargaan di LinkedIn",
+      "en": {
+        "title": "BALANCE 2025 Mentor",
+        "category": "Mentoring",
+        "period": "23 August – 20 September 2025",
+        "summary": "Mentored incoming students in the Basic Learning Skills, Character, and Creativity program.",
+        "details": [
+          "Facilitated four sessions on study strategies, character development and creative problem solving during the transition to university."
+        ],
+        "link_label": "Honors on LinkedIn"
+      }
     },
     {
       "id": "50000000-0000-4000-8000-000000000017",
       "section_key": "achievements",
-      "title": "Outstanding Student in Mathematics",
+      "title": "Mahasiswa Berprestasi Departemen Matematika",
       "short_title": "",
       "subtitle": "Departemen Matematika FMIPA Universitas Hasanuddin",
-      "category": "Award",
-      "period": "August 2024",
+      "category": "Penghargaan",
+      "period": "Agustus 2024",
       "location": "",
       "status": "",
-      "summary": "Recognized for competition achievements in the 2023/2024 academic year.",
+      "summary": "Menerima penghargaan kategori juara lomba atau kompetisi pada tahun akademik 2023/2024.",
       "details": [],
       "tags": [],
       "highlight": "",
@@ -891,21 +1194,28 @@
       "gallery": [
         {
           "path": "media/outstanding.jpg",
-          "caption": "Mathematics department award"
+          "caption": "Piagam Departemen Matematika",
+          "caption_en": "Mathematics department award"
         }
-      ]
+      ],
+      "en": {
+        "title": "Outstanding Student in Mathematics",
+        "category": "Award",
+        "period": "August 2024",
+        "summary": "Recognized for competition achievements in the 2023/2024 academic year."
+      }
     },
     {
       "id": "50000000-0000-4000-8000-000000000018",
       "section_key": "achievements",
-      "title": "Second Best Novice Speaker · BEAST Speak Up! 2.0",
+      "title": "Pembicara Terbaik II Kategori Pemula · BEAST Speak Up! 2.0",
       "short_title": "",
       "subtitle": "Fakultas Bisnis dan Ekonomika Universitas Surabaya",
-      "category": "Competition",
-      "period": "29–30 June 2024",
+      "category": "Kompetisi",
+      "period": "29–30 Juni 2024",
       "location": "",
       "status": "",
-      "summary": "Placed second in the novice speaker category of the BEAST debate competition.",
+      "summary": "Meraih peringkat kedua pembicara terbaik kategori pemula dalam kompetisi debat BEAST.",
       "details": [],
       "tags": [],
       "highlight": "",
@@ -922,21 +1232,28 @@
       "gallery": [
         {
           "path": "media/debate.jpg",
-          "caption": "BEAST debate award"
+          "caption": "Piagam kompetisi debat BEAST",
+          "caption_en": "BEAST debate award"
         }
-      ]
+      ],
+      "en": {
+        "title": "Second Best Novice Speaker · BEAST Speak Up! 2.0",
+        "category": "Competition",
+        "period": "29–30 June 2024",
+        "summary": "Placed second in the novice speaker category of the BEAST debate competition."
+      }
     },
     {
       "id": "50000000-0000-4000-8000-000000000019",
       "section_key": "achievements",
-      "title": "Third place · HIMAGTER National Poster Competition",
+      "title": "Juara III Lomba Poster Nasional HIMAGTER",
       "short_title": "",
       "subtitle": "HIMAGTER Universitas Hasanuddin",
-      "category": "Competition",
-      "period": "26 June – 16 July 2023",
+      "category": "Kompetisi",
+      "period": "26 Juni – 16 Juli 2023",
       "location": "",
       "status": "",
-      "summary": "Won third place for a poster on innovation in livestock agribusiness.",
+      "summary": "Meraih juara ketiga untuk poster bertema inovasi dalam agribisnis peternakan.",
       "details": [],
       "tags": [],
       "highlight": "",
@@ -950,28 +1267,35 @@
       "published": true,
       "sort_order": 80,
       "updated_at": "2026-12-13T00:00:00.000Z",
-      "link_label": "Honors on LinkedIn"
+      "link_label": "Penghargaan di LinkedIn",
+      "en": {
+        "title": "Third place · HIMAGTER National Poster Competition",
+        "category": "Competition",
+        "period": "26 June – 16 July 2023",
+        "summary": "Won third place for a poster on innovation in livestock agribusiness.",
+        "link_label": "Honors on LinkedIn"
+      }
     }
   ],
   "skills": [
     {
       "id": "00000000-0000-4000-8000-000000000019",
       "tags": [
-        "Machine learning",
-        "Statistical modeling",
-        "Time series",
-        "Survival analysis",
-        "Generalized linear models",
-        "Spatial analysis",
-        "Path analysis",
-        "Cluster analysis",
-        "Healthcare analytics",
-        "Data visualization",
-        "Regression analysis",
-        "Data mining",
-        "Exploratory data analysis"
+        "Pembelajaran mesin",
+        "Pemodelan statistik",
+        "Deret waktu",
+        "Analisis survival",
+        "Model linear tergeneralisasi",
+        "Analisis spasial",
+        "Analisis jalur",
+        "Analisis klaster",
+        "Analisis data kesehatan",
+        "Visualisasi data",
+        "Analisis regresi",
+        "Penambangan data",
+        "Analisis data eksploratif"
       ],
-      "title": "Data analysis",
+      "title": "Analisis data",
       "period": "",
       "status": "",
       "artwork": "grid",
@@ -991,24 +1315,42 @@
       "sort_order": 20,
       "updated_at": "2026-12-13T00:00:00.000Z",
       "section_key": "skills",
-      "short_title": ""
+      "short_title": "",
+      "en": {
+        "title": "Data analysis",
+        "tags": [
+          "Machine learning",
+          "Statistical modeling",
+          "Time series",
+          "Survival analysis",
+          "Generalized linear models",
+          "Spatial analysis",
+          "Path analysis",
+          "Cluster analysis",
+          "Healthcare analytics",
+          "Data visualization",
+          "Regression analysis",
+          "Data mining",
+          "Exploratory data analysis"
+        ]
+      }
     },
     {
       "id": "00000000-0000-4000-8000-000000000020",
       "tags": [
-        "Reserving",
-        "Premium calculation",
-        "Asset–liability management",
-        "Portfolio management",
-        "Reinsurance",
-        "Pension funds",
-        "Valuation",
-        "Financial modeling",
-        "Financial reporting",
-        "Insurance claims",
-        "Interest rate derivatives"
+        "Pencadangan",
+        "Perhitungan premi",
+        "Manajemen aset dan liabilitas",
+        "Manajemen portofolio",
+        "Reasuransi",
+        "Dana pensiun",
+        "Penilaian aset",
+        "Pemodelan keuangan",
+        "Pelaporan keuangan",
+        "Klaim asuransi",
+        "Derivatif suku bunga"
       ],
-      "title": "Actuarial analysis",
+      "title": "Analisis aktuaria",
       "period": "",
       "status": "",
       "artwork": "grid",
@@ -1028,7 +1370,23 @@
       "sort_order": 30,
       "updated_at": "2026-12-13T00:00:00.000Z",
       "section_key": "skills",
-      "short_title": ""
+      "short_title": "",
+      "en": {
+        "title": "Actuarial analysis",
+        "tags": [
+          "Reserving",
+          "Premium calculation",
+          "Asset–liability management",
+          "Portfolio management",
+          "Reinsurance",
+          "Pension funds",
+          "Valuation",
+          "Financial modeling",
+          "Financial reporting",
+          "Insurance claims",
+          "Interest rate derivatives"
+        ]
+      }
     },
     {
       "id": "00000000-0000-4000-8000-000000000021",
@@ -1048,7 +1406,7 @@
         "Adobe Photoshop",
         "Canva"
       ],
-      "title": "Tools",
+      "title": "Perangkat",
       "period": "",
       "status": "",
       "artwork": "grid",
@@ -1068,23 +1426,26 @@
       "sort_order": 40,
       "updated_at": "2026-12-13T00:00:00.000Z",
       "section_key": "skills",
-      "short_title": ""
+      "short_title": "",
+      "en": {
+        "title": "Tools"
+      }
     },
     {
       "id": "00000000-0000-4000-8000-000000000022",
       "tags": [
-        "Leadership",
-        "Communication",
-        "Problem solving",
-        "Teamwork",
-        "Project management",
-        "Public speaking",
-        "Graphic design",
-        "Teaching",
-        "Strategic communication",
-        "Administration"
+        "Kepemimpinan",
+        "Komunikasi",
+        "Pemecahan masalah",
+        "Kerja tim",
+        "Manajemen proyek",
+        "Berbicara di depan umum",
+        "Desain grafis",
+        "Pengajaran",
+        "Komunikasi strategis",
+        "Administrasi"
       ],
-      "title": "Professional skills",
+      "title": "Keterampilan profesional",
       "period": "",
       "status": "",
       "artwork": "grid",
@@ -1104,15 +1465,30 @@
       "sort_order": 50,
       "updated_at": "2026-12-13T00:00:00.000Z",
       "section_key": "skills",
-      "short_title": ""
+      "short_title": "",
+      "en": {
+        "title": "Professional skills",
+        "tags": [
+          "Leadership",
+          "Communication",
+          "Problem solving",
+          "Teamwork",
+          "Project management",
+          "Public speaking",
+          "Graphic design",
+          "Teaching",
+          "Strategic communication",
+          "Administration"
+        ]
+      }
     },
     {
       "id": "00000000-0000-4000-8000-000000000023",
       "tags": [
-        "Indonesian · Native",
-        "English · Intermediate"
+        "Bahasa Indonesia · Bahasa ibu",
+        "Bahasa Inggris · Menengah"
       ],
-      "title": "Languages",
+      "title": "Bahasa",
       "period": "",
       "status": "",
       "artwork": "grid",
@@ -1132,7 +1508,14 @@
       "sort_order": 60,
       "updated_at": "2026-12-13T00:00:00.000Z",
       "section_key": "skills",
-      "short_title": ""
+      "short_title": "",
+      "en": {
+        "title": "Languages",
+        "tags": [
+          "Indonesian · Native",
+          "English · Intermediate"
+        ]
+      }
     }
   ],
   "activities": [
@@ -1140,19 +1523,19 @@
       "id": "00000000-0000-4000-8000-000000000013",
       "tags": [],
       "title": "Assistant VP of Creative and Design",
-      "period": "February 2025 – July 2026",
-      "status": "Completed",
+      "period": "Februari 2025 – Juli 2026",
+      "status": "Selesai",
       "artwork": "grid",
       "details": [
-        "Created infographics and social media posts, and prepared dozens of event and presentation materials.",
-        "Published event highlights and created social content introducing actuarial science."
+        "Membuat infografis, konten media sosial, dan puluhan materi acara serta presentasi.",
+        "Mempublikasikan dokumentasi acara dan membuat konten pengenalan ilmu aktuaria untuk media sosial."
       ],
-      "summary": "Designed actuarial outreach materials for an account with 5,300+ followers.",
-      "category": "Organization",
+      "summary": "Merancang materi edukasi aktuaria untuk akun dengan lebih dari 5.300 pengikut.",
+      "category": "Organisasi",
       "demo_url": "",
       "featured": false,
       "link_url": "",
-      "location": "Indonesia · Hybrid",
+      "location": "Indonesia · Hibrida",
       "repo_url": "",
       "subtitle": "Komunitas Anak Aktuaria Indonesia (AAID)",
       "file_path": "",
@@ -1163,26 +1546,37 @@
       "updated_at": "2026-12-13T00:00:00.000Z",
       "section_key": "activities",
       "short_title": "Assistant VP · Creative and Design",
-      "institution_logo": "aaid.jpg"
+      "institution_logo": "aaid.jpg",
+      "en": {
+        "category": "Organization",
+        "period": "February 2025 – July 2026",
+        "location": "Indonesia · Hybrid",
+        "status": "Completed",
+        "summary": "Designed actuarial outreach materials for an account with 5,300+ followers.",
+        "details": [
+          "Created infographics and social media posts, and prepared dozens of event and presentation materials.",
+          "Published event highlights and created social content introducing actuarial science."
+        ]
+      }
     },
     {
       "id": "00000000-0000-4000-8000-000000000014",
       "tags": [],
-      "title": "Village Coordinator",
-      "period": "December 2025 – February 2026",
-      "status": "Completed",
+      "title": "Koordinator Desa",
+      "period": "Desember 2025 – Februari 2026",
+      "status": "Selesai",
       "artwork": "grid",
       "details": [
-        "Coordinated the student team’s schedule and task assignments.",
-        "Supervised the installation of safety signs at village facilities.",
-        "The team handed over the FINDES application to Lasiwala village in February 2026."
+        "Menyusun jadwal dan membagi tugas anggota tim KKN.",
+        "Mengawasi pemasangan rambu keselamatan dan kesehatan kerja (K3) di fasilitas umum desa.",
+        "Tim menyerahkan aplikasi FINDES kepada Pemerintah Desa Lasiwala pada Februari 2026."
       ],
-      "summary": "Led 16 village programs and coordinated with local officials, the university and residents.",
-      "category": "Community service",
+      "summary": "Memimpin 16 program desa dan berkoordinasi dengan aparat desa, universitas, serta masyarakat.",
+      "category": "Pengabdian masyarakat",
       "demo_url": "",
       "featured": false,
       "link_url": "",
-      "location": "Sidrap · In person",
+      "location": "Sidrap · Luring",
       "repo_url": "",
       "subtitle": "KKN Gel. 115 · Desa Lasiwala",
       "file_path": "",
@@ -1193,22 +1587,35 @@
       "updated_at": "2026-12-13T00:00:00.000Z",
       "section_key": "activities",
       "short_title": "",
-      "institution_logo": "unhas.png"
+      "institution_logo": "unhas.png",
+      "en": {
+        "title": "Village Coordinator",
+        "category": "Community service",
+        "period": "December 2025 – February 2026",
+        "location": "Sidrap · In person",
+        "status": "Completed",
+        "summary": "Led 16 village programs and coordinated with local officials, the university and residents.",
+        "details": [
+          "Coordinated the student team’s schedule and task assignments.",
+          "Supervised the installation of safety signs at village facilities.",
+          "The team handed over the FINDES application to Lasiwala village in February 2026."
+        ]
+      }
     },
     {
       "id": "00000000-0000-4000-8000-000000000015",
       "tags": [],
-      "title": "Actuarial Science and Calculus Tutor",
-      "period": "August 2024 – August 2025",
-      "status": "Completed",
+      "title": "Tutor Aktuaria dan Kalkulus",
+      "period": "Agustus 2024 – Agustus 2025",
+      "status": "Selesai",
       "artwork": "grid",
       "details": [],
-      "summary": "Taught calculus to incoming students and provided consultations in financial mathematics, statistics and actuarial science.",
-      "category": "Organization",
+      "summary": "Mengajar kalkulus bagi mahasiswa baru dan memberikan konsultasi matematika keuangan, statistika, serta aktuaria.",
+      "category": "Organisasi",
       "demo_url": "",
       "featured": false,
       "link_url": "",
-      "location": "Makassar · In person",
+      "location": "Makassar · Luring",
       "repo_url": "",
       "subtitle": "Pusat Konsultasi Matematika FMIPA Unhas",
       "file_path": "",
@@ -1219,22 +1626,30 @@
       "updated_at": "2026-12-13T00:00:00.000Z",
       "section_key": "activities",
       "short_title": "",
-      "institution_logo": "unhas.png"
+      "institution_logo": "unhas.png",
+      "en": {
+        "title": "Actuarial Science and Calculus Tutor",
+        "category": "Organization",
+        "period": "August 2024 – August 2025",
+        "location": "Makassar · In person",
+        "status": "Completed",
+        "summary": "Taught calculus to incoming students and provided consultations in financial mathematics, statistics and actuarial science."
+      }
     },
     {
       "id": "00000000-0000-4000-8000-000000000016",
       "tags": [],
-      "title": "Creative and Design Staff",
+      "title": "Staf Kreatif dan Desain",
       "period": "2026",
       "status": "",
       "artwork": "grid",
       "details": [],
-      "summary": "Served on the creative and design team for the 2026 national Actuarial Festival and Company Visit. The program combined online and in-person activities.",
-      "category": "Committee",
+      "summary": "Bertugas di tim kreatif dan desain Actuarial Festival and Company Visit 2026, kegiatan tingkat nasional yang berlangsung secara daring dan luring.",
+      "category": "Kepanitiaan",
       "demo_url": "",
       "featured": false,
       "link_url": "",
-      "location": "National · Hybrid",
+      "location": "Nasional · Hibrida",
       "repo_url": "",
       "subtitle": "Actuarial Festival and Company Visit",
       "file_path": "",
@@ -1244,22 +1659,28 @@
       "sort_order": 40,
       "updated_at": "2026-12-13T00:00:00.000Z",
       "section_key": "activities",
-      "short_title": ""
+      "short_title": "",
+      "en": {
+        "title": "Creative and Design Staff",
+        "category": "Committee",
+        "location": "National · Hybrid",
+        "summary": "Served on the creative and design team for the 2026 national Actuarial Festival and Company Visit. The program combined online and in-person activities."
+      }
     },
     {
       "id": "00000000-0000-4000-8000-000000000017",
       "tags": [],
-      "title": "Photography Competition Subdivision Lead",
+      "title": "Ketua Subdivisi Lomba Fotografi",
       "period": "2024",
       "status": "",
       "artwork": "grid",
       "details": [],
-      "summary": "Led the photography competition subdivision at SICLUS, an international student event on climate, energy and sustainability.",
-      "category": "Committee",
+      "summary": "Memimpin subdivisi lomba fotografi dalam SICLUS, ajang internasional bagi mahasiswa yang mengangkat isu iklim, energi, dan keberlanjutan.",
+      "category": "Kepanitiaan",
       "demo_url": "",
       "featured": false,
       "link_url": "",
-      "location": "International · In person",
+      "location": "Internasional · Luring",
       "repo_url": "",
       "subtitle": "Student Innovation Competition in Climate, Energy, and Sustainability (SICLUS)",
       "file_path": "",
@@ -1269,7 +1690,14 @@
       "sort_order": 50,
       "updated_at": "2026-12-13T00:00:00.000Z",
       "section_key": "activities",
-      "short_title": "Photography Competition Lead"
+      "short_title": "Koordinator Lomba Fotografi",
+      "en": {
+        "title": "Photography Competition Subdivision Lead",
+        "short_title": "Photography Competition Lead",
+        "category": "Committee",
+        "location": "International · In person",
+        "summary": "Led the photography competition subdivision at SICLUS, an international student event on climate, energy and sustainability."
+      }
     },
     {
       "id": "50000000-0000-4000-8000-000000000007",
@@ -1277,11 +1705,11 @@
       "title": "Assistant VP of Research",
       "short_title": "Assistant VP · Research",
       "subtitle": "Komunitas Anak Aktuaria Indonesia (AAID)",
-      "category": "Organization",
-      "period": "August 2026 – present",
-      "location": "Indonesia · Hybrid",
-      "status": "Ongoing",
-      "summary": "Moved to the research division in August 2026 after a year and a half on AAID’s Creative and Design team.",
+      "category": "Organisasi",
+      "period": "Agustus 2026 – sekarang",
+      "location": "Indonesia · Hibrida",
+      "status": "Sedang berlangsung",
+      "summary": "Beralih ke bidang riset pada Agustus 2026 setelah satu setengah tahun di tim Kreatif dan Desain AAID.",
       "details": [],
       "tags": [],
       "highlight": "",
@@ -1295,7 +1723,14 @@
       "published": true,
       "sort_order": 5,
       "updated_at": "2026-12-13T00:00:00.000Z",
-      "institution_logo": "aaid.jpg"
+      "institution_logo": "aaid.jpg",
+      "en": {
+        "category": "Organization",
+        "period": "August 2026 – present",
+        "location": "Indonesia · Hybrid",
+        "status": "Ongoing",
+        "summary": "Moved to the research division in August 2026 after a year and a half on AAID’s Creative and Design team."
+      }
     }
   ],
   "social_links": [
@@ -1322,7 +1757,8 @@
       "sort_order": 10,
       "updated_at": "2026-12-13T00:00:00.000Z",
       "section_key": "contact",
-      "short_title": ""
+      "short_title": "",
+      "en": {}
     },
     {
       "id": "30000000-0000-4000-8000-000000000002",
@@ -1347,7 +1783,8 @@
       "sort_order": 20,
       "updated_at": "2026-12-13T00:00:00.000Z",
       "section_key": "contact",
-      "short_title": ""
+      "short_title": "",
+      "en": {}
     },
     {
       "id": "50000000-0000-4000-8000-000000000001",
@@ -1372,14 +1809,15 @@
       "featured": false,
       "published": true,
       "sort_order": 5,
-      "updated_at": "2026-12-13T00:00:00.000Z"
+      "updated_at": "2026-12-13T00:00:00.000Z",
+      "en": {}
     }
   ],
   "metrics": [
     {
       "id": "10000000-0000-4000-8000-000000000001",
       "tags": [],
-      "title": "Academic GPA",
+      "title": "Indeks Prestasi Kumulatif",
       "period": "",
       "status": "",
       "artwork": "grid",
@@ -1399,12 +1837,15 @@
       "sort_order": 10,
       "updated_at": "2026-12-13T00:00:00.000Z",
       "section_key": "about",
-      "short_title": ""
+      "short_title": "",
+      "en": {
+        "title": "Academic GPA"
+      }
     },
     {
       "id": "10000000-0000-4000-8000-000000000002",
       "tags": [],
-      "title": "Claim files checked daily",
+      "title": "Jumlah Proyek",
       "period": "",
       "status": "",
       "artwork": "grid",
@@ -1418,18 +1859,22 @@
       "repo_url": "",
       "subtitle": "",
       "file_path": "",
-      "highlight": "30+",
+      "highlight": "7",
       "published": true,
       "image_path": "",
       "sort_order": 20,
       "updated_at": "2026-12-13T00:00:00.000Z",
       "section_key": "about",
-      "short_title": ""
+      "short_title": "",
+      "auto_projects": true,
+      "en": {
+        "title": "Total projects"
+      }
     },
     {
       "id": "10000000-0000-4000-8000-000000000003",
       "tags": [],
-      "title": "Stochastic processes students",
+      "title": "Pengalaman Magang",
       "period": "",
       "status": "",
       "artwork": "grid",
@@ -1443,18 +1888,21 @@
       "repo_url": "",
       "subtitle": "",
       "file_path": "",
-      "highlight": "70",
+      "highlight": "3",
       "published": true,
       "image_path": "",
       "sort_order": 30,
       "updated_at": "2026-12-13T00:00:00.000Z",
       "section_key": "about",
-      "short_title": ""
+      "short_title": "",
+      "en": {
+        "title": "Internships"
+      }
     },
     {
       "id": "10000000-0000-4000-8000-000000000004",
       "tags": [],
-      "title": "Village programs coordinated",
+      "title": "Ujian PAI Dilulusi",
       "period": "",
       "status": "",
       "artwork": "grid",
@@ -1468,20 +1916,23 @@
       "repo_url": "",
       "subtitle": "",
       "file_path": "",
-      "highlight": "16",
+      "highlight": "2",
       "published": true,
       "image_path": "",
       "sort_order": 40,
       "updated_at": "2026-12-13T00:00:00.000Z",
       "section_key": "about",
-      "short_title": ""
+      "short_title": "",
+      "en": {
+        "title": "PAI exams passed"
+      }
     }
   ],
   "photos": [
     {
       "id": "20000000-0000-4000-8000-000000000001",
       "tags": [],
-      "title": "Formal portrait of Alif Azhari",
+      "title": "Foto formal Alif Azhari",
       "period": "",
       "status": "",
       "artwork": "grid",
@@ -1501,12 +1952,15 @@
       "sort_order": 10,
       "updated_at": "2026-12-13T00:00:00.000Z",
       "section_key": "about",
-      "short_title": ""
+      "short_title": "",
+      "en": {
+        "title": "Formal portrait of Alif Azhari"
+      }
     },
     {
       "id": "50000000-0000-4000-8000-000000000002",
       "section_key": "about",
-      "title": "Alif at the DJKN regional office",
+      "title": "Alif di kantor wilayah DJKN",
       "short_title": "",
       "subtitle": "",
       "category": "",
@@ -1526,12 +1980,15 @@
       "featured": false,
       "published": true,
       "sort_order": 20,
-      "updated_at": "2026-12-13T00:00:00.000Z"
+      "updated_at": "2026-12-13T00:00:00.000Z",
+      "en": {
+        "title": "Alif at the DJKN regional office"
+      }
     },
     {
       "id": "50000000-0000-4000-8000-000000000003",
       "section_key": "about",
-      "title": "Explaining stochastic processes at the whiteboard",
+      "title": "Penjelasan teori proses stokastik di papan tulis",
       "short_title": "",
       "subtitle": "",
       "category": "",
@@ -1551,7 +2008,10 @@
       "featured": false,
       "published": true,
       "sort_order": 30,
-      "updated_at": "2026-12-13T00:00:00.000Z"
+      "updated_at": "2026-12-13T00:00:00.000Z",
+      "en": {
+        "title": "Explaining stochastic processes at the whiteboard"
+      }
     }
   ]
 }

@@ -183,7 +183,10 @@ const symbols = {
 }
 export function SkillStrip({ rows, t }) {
   const translated = new Map(
-    Object.entries(symbols).map(([key, icon]) => [t(key), icon]),
+    Object.entries(symbols).flatMap(([key, icon]) => [
+      [key, icon],
+      [t(key), icon],
+    ]),
   )
   const tools = rows.flatMap((row) =>
     row.tags.map((name) => ({ name, Icon: translated.get(name) })),
@@ -206,7 +209,7 @@ export function SkillStrip({ rows, t }) {
                 .flat()
                 .map(({ name, Icon }, i) => (
                   <span key={i} aria-hidden={i >= tools.length || undefined}>
-                    {marks[name] ? (
+                    {Object.hasOwn(marks, name) ? (
                       <img
                         src={base + 'icons/' + marks[name]}
                         loading="lazy"

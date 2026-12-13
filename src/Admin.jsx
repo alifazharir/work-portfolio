@@ -10,47 +10,63 @@ import {
 } from 'lucide-react'
 import { portfolio } from './data/service'
 import { MediaImage } from './Media'
+import './studio.css'
+import { EnglishFields } from './EnglishFields'
+import { translationDraft } from './data/localization.mjs'
 import { base, safeLink } from './settings'
 
 const labels = {
-  profile: 'Profile',
-  metrics: 'Homepage numbers',
-  photos: 'Featured photos',
-  education: 'Education',
-  experiences: 'Experience',
-  projects: 'Projects',
-  publications: 'Publications',
-  certifications: 'Certifications',
-  achievements: 'Achievements',
-  activities: 'Organizations & service',
-  skills: 'Skills',
-  social_links: 'Contact links',
-  sections: 'Section order',
+  profile: 'Profil',
+  metrics: 'Angka di beranda',
+  photos: 'Foto pilihan',
+  education: 'Pendidikan',
+  experiences: 'Pengalaman kerja',
+  projects: 'Proyek',
+  publications: 'Publikasi',
+  certifications: 'Sertifikasi',
+  achievements: 'Prestasi',
+  activities: 'Organisasi & pengabdian',
+  skills: 'Keahlian',
+  social_links: 'Tautan kontak',
+  sections: 'Urutan bagian',
+}
+const illustrations = {
+  grid: 'Kisi',
+  survival: 'Analisis survival',
+  finance: 'Keuangan',
+  forecast: 'Peramalan',
+  spatial: 'Peta',
+  pension: 'Dana pensiun',
+  pulse: 'Kardiovaskular',
+  efficiency: 'Efisiensi',
+  regression: 'Regresi',
+  gdp: 'PDB',
 }
 const sectionFields = ['title', 'sort_order', 'published']
 const fields = {
-  highlight_label: 'Grade label',
-  start_month: 'Timeline start (YYYY-MM)',
-  title: 'Title',
-  short_title: 'Card title',
-  subtitle: 'Organization or subtitle',
-  category: 'Category',
-  period: 'Period or date',
-  location: 'Location',
-  status: 'Activity status',
-  summary: 'Summary',
-  details: 'Details, one paragraph per line',
-  tags: 'Skills or topics, one per line',
-  highlight: 'Homepage fact',
-  artwork: 'Card illustration',
-  link_url: 'Resource URL',
-  link_label: 'Resource link text',
-  repo_url: 'Repository URL',
-  demo_url: 'Demo URL',
-  home_limit: 'Items shown on homepage',
-  sort_order: 'Display order',
-  published: 'Published',
-  featured: 'Featured',
+  highlight_label: 'Label nilai',
+  start_month: 'Awal linimasa (TTTT-BB)',
+  title: 'Judul',
+  short_title: 'Judul kartu',
+  subtitle: 'Instansi atau subjudul',
+  category: 'Kategori',
+  period: 'Periode atau tanggal',
+  location: 'Lokasi',
+  status: 'Status kegiatan',
+  summary: 'Ringkasan',
+  details: 'Rincian, satu paragraf per baris',
+  tags: 'Keahlian atau topik, satu per baris',
+  highlight: 'Sorotan',
+  auto_projects: 'Hitung proyek terbit secara otomatis',
+  artwork: 'Ilustrasi kartu',
+  link_url: 'URL sumber',
+  link_label: 'Teks tautan sumber',
+  repo_url: 'URL repositori',
+  demo_url: 'URL demo',
+  home_limit: 'Jumlah yang tampil di beranda',
+  sort_order: 'Urutan tampilan',
+  published: 'Terbit',
+  featured: 'Unggulan',
 }
 const shared = [
   'title',
@@ -70,7 +86,7 @@ const shared = [
 function fieldsFor(kind, row) {
   if (kind === 'photos') return ['title', 'sort_order', 'published']
   if (kind === 'metrics')
-    return ['title', 'highlight', 'sort_order', 'published']
+    return ['title', 'auto_projects', 'highlight', 'sort_order', 'published']
   if (kind === 'sections')
     return ['work', 'achievements'].includes(row?.key)
       ? [...sectionFields, 'home_limit']
@@ -101,13 +117,26 @@ function fieldsFor(kind, row) {
 }
 const multiline = ['details', 'tags', 'summary']
 const lists = ['details', 'tags']
-const booleans = ['published', 'featured']
+const booleans = ['published', 'featured', 'auto_projects']
 const splits = (value) =>
   value
     .split('\n')
     .map((v) => v.trim())
     .filter(Boolean)
-const asError = (e) => e?.message || 'The request failed. Please try again.'
+function asError(error) {
+  if (error?.name === 'QuotaExceededError')
+    return 'Penyimpanan peramban penuh. Kurangi ukuran lampiran dan coba lagi.'
+  if (
+    error?.name === 'AbortError' ||
+    error?.name === 'TimeoutError' ||
+    error instanceof TypeError ||
+    error instanceof SyntaxError ||
+    error?.message === 'Portfolio content is unavailable. Please try again.' ||
+    error?.message === 'The portfolio content is incomplete.'
+  )
+    return 'Konten belum dapat dimuat. Periksa koneksi lalu coba lagi.'
+  return error?.message || 'Permintaan gagal. Coba lagi.'
+}
 function emptyRow(kind, row) {
   return Object.fromEntries(
     fieldsFor(kind, row).map((k) => [
@@ -127,7 +156,7 @@ function emptyRow(kind, row) {
     ]),
   )
 }
-function Editor({ kind, row, onClose, onSave }) {
+function Editor({ kind, row, onClose, onSave, projectCount, glossary }) {
   const supportsGallery = [
     'experiences',
     'activities',
@@ -142,6 +171,19 @@ function Editor({ kind, row, onClose, onSave }) {
     [removed, setRemoved] = useState({}),
     [error, setError] = useState(''),
     [busy, setBusy] = useState(false)
+  const [english, setEnglish] = useState(false)
+  const [translations, setTranslations] = useState({})
+  const [translating, setTranslating] = useState('')
+  const draft = translationDraft(row, values, gallery, glossary, translations)
+  const labelFor = (k) => {
+    if (kind === 'profile' && k === 'title') return 'Nama tampilan'
+    if (kind === 'profile' && k === 'subtitle') return 'Bidang'
+    if (kind === 'metrics' && k === 'highlight') return 'Nilai angka'
+    if (['certifications', 'achievements'].includes(kind) && k === 'category')
+      return 'Jenis'
+    if (k === 'caption') return 'Keterangan gambar'
+    return fields[k]
+  }
   const dialog = useRef(null)
   useEffect(() => {
     const d = dialog.current
@@ -151,12 +193,14 @@ function Editor({ kind, row, onClose, onSave }) {
   const set = (k, v) => setValues((prev) => ({ ...prev, [k]: v }))
   async function save(event) {
     event.preventDefault()
+    if (translating) return
     setBusy(true)
     setError('')
     try {
       const data = { ...values, title: values.title.trim() }
-      if (supportsGallery) data.gallery = gallery
-      if (!data.title) throw new Error('Enter a title.')
+      data.en = draft.en
+      if (supportsGallery) data.gallery = draft.images
+      if (!data.title) throw new Error('Isi judul terlebih dahulu.')
       for (const k of lists) if (k in data) data[k] = splits(data[k])
       for (const k of ['link_url', 'repo_url', 'demo_url']) {
         if (!(k in data)) continue
@@ -166,8 +210,8 @@ function Editor({ kind, row, onClose, onSave }) {
           !safeLink(data[k], kind === 'social_links')
         )
           throw new Error(
-            'Enter an HTTPS link' +
-              (kind === 'social_links' ? ' or mailto address.' : '.'),
+            'Masukkan tautan HTTPS' +
+              (kind === 'social_links' ? ' atau alamat mailto.' : '.'),
           )
       }
       if ('home_limit' in data) data.home_limit = Number(data.home_limit)
@@ -178,9 +222,9 @@ function Editor({ kind, row, onClose, onSave }) {
         !files.image_path &&
         (!row?.image_path || removed.image_path)
       )
-        throw new Error('Choose a photo before saving.')
+        throw new Error('Pilih foto sebelum menyimpan.')
       await portfolio.save(kind, row, data, files)
-      onSave('Saved in this browser.')
+      onSave('Tersimpan di peramban ini.')
     } catch (e) {
       setError(asError(e))
     } finally {
@@ -189,6 +233,7 @@ function Editor({ kind, row, onClose, onSave }) {
   }
   return (
     <dialog
+      translate="no"
       ref={dialog}
       className="editor"
       aria-labelledby="editor-title"
@@ -204,26 +249,67 @@ function Editor({ kind, row, onClose, onSave }) {
             type="button"
             className="icon-btn"
             disabled={busy}
-            aria-label="Close editor"
+            aria-label="Tutup penyunting"
             onClick={onClose}
           >
             <X size={18} />
           </button>
         </div>
-        <h2 id="editor-title">{row ? 'Edit entry' : 'New entry'}</h2>
-        <fieldset disabled={busy} className="form-grid">
+        <h2 id="editor-title">{row ? 'Sunting entri' : 'Entri baru'}</h2>
+        {kind !== 'social_links' && (
+          <div className="editor-language">
+            <div className="filters" role="group" aria-label="Bahasa konten">
+              <button
+                type="button"
+                aria-pressed={!english}
+                disabled={!!translating}
+                onClick={() => setEnglish(false)}
+              >
+                Teks utama
+              </button>
+              <button
+                type="button"
+                aria-pressed={english}
+                disabled={!values.title.trim() || !!translating}
+                onClick={() => setEnglish(true)}
+              >
+                Versi Inggris
+              </button>
+            </div>
+            {!english && (
+              <p>
+                Tulis dalam bahasa Indonesia atau pertahankan istilah Inggris.
+                Teks ini tampil apa adanya di halaman Indonesia.
+              </p>
+            )}
+          </div>
+        )}
+        {english && (
+          <EnglishFields
+            inputs={draft.inputs}
+            labelFor={labelFor}
+            busy={busy}
+            translating={translating}
+            setTranslating={setTranslating}
+            change={(id, value) =>
+              setTranslations((old) => ({ ...old, [id]: value }))
+            }
+          />
+        )}
+        <fieldset
+          hidden={english}
+          disabled={busy || english}
+          className="form-grid"
+        >
           {fieldsFor(kind, row).map((k) => {
-            const label =
-              kind === 'profile' && k === 'title'
-                ? 'Display name'
-                : kind === 'profile' && k === 'subtitle'
-                  ? 'Discipline'
-                  : kind === 'metrics' && k === 'highlight'
-                    ? 'Numeric value'
-                    : ['certifications', 'achievements'].includes(kind) &&
-                        k === 'category'
-                      ? 'Type / Jenis'
-                      : fields[k]
+            const label = labelFor(k)
+            if (k === 'highlight' && kind === 'metrics' && values.auto_projects)
+              return (
+                <label key={k}>
+                  Jumlah proyek terbit
+                  <input readOnly value={projectCount} />
+                </label>
+              )
             if (booleans.includes(k))
               return (
                 <label key={k} className="check">
@@ -264,7 +350,9 @@ function Editor({ kind, row, onClose, onSave }) {
                       'regression',
                       'gdp',
                     ].map((a) => (
-                      <option key={a}>{a}</option>
+                      <option key={a} value={a}>
+                        {illustrations[a]}
+                      </option>
                     ))}
                   </select>
                 ) : (
@@ -285,7 +373,7 @@ function Editor({ kind, row, onClose, onSave }) {
                     value={values[k]}
                     placeholder={
                       k === 'status'
-                        ? 'e.g. Ongoing, completed, planned'
+                        ? 'Misalnya selesai atau sedang berjalan'
                         : undefined
                     }
                     onChange={(e) => set(k, e.target.value)}
@@ -305,9 +393,9 @@ function Editor({ kind, row, onClose, onSave }) {
                 <div key={k} className="wide">
                   <label>
                     {k === 'image_path'
-                      ? 'Image (WebP, JPEG, PNG)'
-                      : 'Supporting document (PDF)'}{' '}
-                    · 5 MB maximum
+                      ? 'Gambar (WebP, JPEG, PNG)'
+                      : 'Dokumen pendukung (PDF)'}{' '}
+                    · maksimal 5 MB
                     <input
                       type="file"
                       accept={
@@ -329,7 +417,7 @@ function Editor({ kind, row, onClose, onSave }) {
                           setRemoved((r) => ({ ...r, [k]: e.target.checked }))
                         }
                       />
-                      Remove existing attachment
+                      Hapus lampiran saat ini
                     </label>
                   )}
                 </div>
@@ -337,7 +425,7 @@ function Editor({ kind, row, onClose, onSave }) {
           {supportsGallery && (
             <div className="wide gallery-editor">
               <label>
-                Gallery images · up to 5 MB each
+                Gambar galeri · maksimal 5 MB per gambar
                 <input
                   type="file"
                   accept="image/webp,image/jpeg,image/png"
@@ -357,7 +445,7 @@ function Editor({ kind, row, onClose, onSave }) {
                 <div key={item.path || item.key} className="gallery-editor-row">
                   {item.path && <MediaImage path={item.path} />}
                   <label>
-                    Caption {index + 1}
+                    Keterangan gambar {index + 1}
                     <input
                       value={item.caption}
                       placeholder={item.file?.name}
@@ -374,7 +462,7 @@ function Editor({ kind, row, onClose, onSave }) {
                   </label>
                   <button
                     type="button"
-                    aria-label={'Remove gallery image ' + (index + 1)}
+                    aria-label={'Hapus gambar galeri ' + (index + 1)}
                     className="icon-btn"
                     onClick={() =>
                       setGallery(gallery.filter((_, i) => i !== index))
@@ -399,10 +487,10 @@ function Editor({ kind, row, onClose, onSave }) {
             onClick={onClose}
             disabled={busy}
           >
-            Cancel
+            Batal
           </button>
-          <button className="btn primary" disabled={busy}>
-            {busy ? 'Saving…' : 'Save changes'}
+          <button className="btn primary" disabled={busy || !!translating}>
+            {busy ? 'Menyimpan…' : 'Simpan perubahan'}
           </button>
         </div>
       </form>
@@ -412,6 +500,8 @@ function Editor({ kind, row, onClose, onSave }) {
 function Manager({ kind }) {
   const [rows, setRows] = useState([]),
     [count, setCount] = useState(0),
+    [glossary, setGlossary] = useState(new Map()),
+    [projectCount, setProjectCount] = useState(0),
     [page, setPage] = useState(0),
     [version, reload] = useState(0),
     [loading, setLoading] = useState(true),
@@ -419,6 +509,10 @@ function Manager({ kind }) {
     [notice, setNotice] = useState(''),
     [editor, setEditor] = useState(undefined),
     [pending, setPending] = useState(false)
+  useEffect(() => {
+    if (kind === 'metrics')
+      return portfolio.subscribe(() => reload((n) => n + 1))
+  }, [kind])
   const sections = kind === 'sections',
     pk = sections ? 'key' : 'id',
     size = 20
@@ -428,8 +522,10 @@ function Manager({ kind }) {
     setError('')
     portfolio
       .list(kind, { page, size })
-      .then(({ rows: data, count }) => {
+      .then(({ rows: data, count, projectCount, glossary }) => {
+        if (active) setProjectCount(projectCount ?? 0)
         if (!active) return
+        setGlossary(glossary)
         setCount(count)
         setRows(data)
         if (!data.length && page > 0) setPage(page - 1)
@@ -455,9 +551,9 @@ function Manager({ kind }) {
     if (
       remove &&
       !window.confirm(
-        'Delete “' +
+        'Hapus “' +
           row.title +
-          '”? This removes the entry from this browser’s portfolio.',
+          '”? Entri ini akan dihapus dari portofolio lokal.',
       )
     )
       return
@@ -469,10 +565,10 @@ function Manager({ kind }) {
       else await portfolio.setPublished(kind, row, !row.published)
       refresh(
         remove
-          ? 'Entry deleted.'
+          ? 'Entri dihapus.'
           : row.published
-            ? 'Entry unpublished.'
-            : 'Entry published.',
+            ? 'Entri dijadikan draf.'
+            : 'Entri diterbitkan di peramban ini.',
       )
     } catch (e) {
       setError(asError(e))
@@ -491,43 +587,39 @@ function Manager({ kind }) {
             onClick={() => setEditor(null)}
           >
             <Plus size={16} />
-            Add entry
+            Tambah entri
           </button>
         )}
       </div>
       {sections && (
         <p>
-          Lower display orders appear first. Edit Selected work or Achievements
-          to set how many entries appear before Show all.
+          Angka urutan yang lebih kecil tampil lebih dulu. Atur jumlah kartu
+          awal di Karya pilihan dan Prestasi.
         </p>
       )}
       {['projects', 'publications'].includes(kind) && (
         <p>
-          Featured projects and publications appear first in Selected work.
-          Display order ranks them across both collections.
+          Karya unggulan tampil lebih dulu. Urutan tampilan berlaku untuk proyek
+          dan publikasi sekaligus.
         </p>
       )}
       {kind === 'certifications' && (
-        <p>All published certifications appear on the homepage.</p>
+        <p>Semua sertifikasi yang diterbitkan tampil di beranda.</p>
       )}
       {kind === 'achievements' && (
         <p>
-          Display order determines which achievements appear first. Set the
-          homepage limit in Section order.
+          Prestasi diurutkan dari angka terkecil. Atur jumlah yang tampil di
+          beranda melalui Urutan bagian.
         </p>
       )}
       <div className="line-between meta-line">
-        <span>
-          {loading
-            ? 'Loading entries…'
-            : count + ' ' + (count === 1 ? 'entry' : 'entries')}
-        </span>
+        <span>{loading ? 'Memuat entri…' : count + ' entri'}</span>
         <button
           className="text-link"
           disabled={pending || loading}
           onClick={() => refresh()}
         >
-          Refresh
+          Muat ulang
         </button>
       </div>
       {error && (
@@ -540,25 +632,32 @@ function Manager({ kind }) {
           {notice}
         </p>
       )}
-      {!loading && !error && !rows.length && <p>No entries yet.</p>}
+      {!loading && !error && !rows.length && <p>Belum ada entri.</p>}
       {rows.map((row) => (
         <article className="admin-row" key={row[pk]}>
           <div>
             <div className="micro">
-              {row.published ? 'Published' : 'Draft'} · Order {row.sort_order}
+              {row.published ? 'Terbit' : 'Draf'} · Urutan {row.sort_order}
               {sections &&
                 ['work', 'achievements'].includes(row.key) &&
-                ' · Homepage limit ' + (row.home_limit ?? 3)}
+                ' · Batas beranda ' + (row.home_limit ?? 3)}
               {row.featured &&
                 ['projects', 'publications'].includes(kind) &&
-                ' · Featured'}
+                ' · Unggulan'}
             </div>
             <h3>{row.title}</h3>
+            {kind === 'metrics' && (
+              <small>
+                {row.auto_projects
+                  ? projectCount + ' · Otomatis'
+                  : row.highlight + ' · Manual'}
+              </small>
+            )}
           </div>
           <div className="row-tools">
             <button
               className="icon-btn"
-              aria-label={'Edit ' + row.title}
+              aria-label={'Sunting ' + row.title}
               disabled={pending || loading}
               onClick={() => setEditor(row)}
             >
@@ -567,7 +666,7 @@ function Manager({ kind }) {
             <button
               className="icon-btn"
               aria-label={
-                (row.published ? 'Unpublish ' : 'Publish ') + row.title
+                (row.published ? 'Jadikan draf ' : 'Terbitkan ') + row.title
               }
               disabled={pending || loading}
               onClick={() => update(row)}
@@ -577,7 +676,7 @@ function Manager({ kind }) {
             {!sections && (
               <button
                 className="icon-btn"
-                aria-label={'Delete ' + row.title}
+                aria-label={'Hapus ' + row.title}
                 disabled={pending || loading}
                 onClick={() => update(row, true)}
               >
@@ -590,13 +689,13 @@ function Manager({ kind }) {
       {count > size && (
         <div className="form-actions">
           <button disabled={!page || loading} onClick={() => setPage(page - 1)}>
-            Previous
+            Sebelumnya
           </button>
           <button
             disabled={(page + 1) * size >= count || loading}
             onClick={() => setPage(page + 1)}
           >
-            Next
+            Berikutnya
           </button>
         </div>
       )}
@@ -604,6 +703,8 @@ function Manager({ kind }) {
         <Editor
           kind={kind}
           row={editor}
+          glossary={glossary}
+          projectCount={projectCount}
           onClose={() => setEditor(undefined)}
           onSave={refresh}
         />
@@ -614,38 +715,39 @@ function Manager({ kind }) {
 export default function Admin({ theme }) {
   const [kind, setKind] = useState('experiences')
   useEffect(() => {
-    document.title = 'Portfolio studio · Local preview'
+    document.documentElement.lang = 'id'
+    document.title = 'Studio portofolio · Pratinjau lokal'
   }, [])
   return (
     <>
       <header className="site-header">
         <div className="wrap header-inner">
           <a className="brand" href={base}>
-            Portfolio studio
+            Studio portofolio
           </a>
           <div className="nav-tools">
             <a href={base} className="text-link">
               <ArrowLeft size={15} />
-              Portfolio
+              Portofolio
             </a>
             {theme}
           </div>
         </div>
       </header>
-      <main className="wrap admin-main">
+      <main className="wrap admin-main" translate="no">
         <div className="studio-heading">
           <span className="eyebrow">
             <i />
-            Browser-local preview
+            Pratinjau lokal
           </span>
-          <h1>Portfolio studio</h1>
+          <h1>Studio portofolio</h1>
           <p>
-            Try managing content here. Changes and uploads stay in this browser.
-            Publishing updates your local portfolio view.
+            Perubahan dan unggahan tersimpan di peramban ini. Saat kamu
+            menerbitkan konten, hanya pratinjau lokal yang diperbarui.
           </p>
         </div>
         <div className="studio">
-          <nav aria-label="Content collections">
+          <nav aria-label="Koleksi konten">
             {Object.entries(labels).map(([k, v]) => (
               <button
                 key={k}

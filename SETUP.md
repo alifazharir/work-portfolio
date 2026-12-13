@@ -43,7 +43,7 @@ The tests exercise JSON integrity, filtering, empty sections, links, routing, 32
 
 ## Data and resources
 
-The public view loads the records and section definitions from JSON and merges local changes. The Indonesian language option also loads `id.json`. The studio loads on its own route. The font, icons, photos and certificate previews are served locally. Gallery thumbnails load near the viewport. Scroll reveals and animated skills respect reduced motion.
+The public view loads the records and section definitions from JSON and merges local changes. Indonesian mode displays original content and loads `id.json` for fixed interface labels. English mode applies each record’s optional English values. The Indonesian studio loads on its own route. Where available, the browser’s Translator API can suggest English per field on request. Manual editing always works without translation credentials. The font, icons, photos and certificate previews are served locally. Gallery thumbnails load near the viewport. Scroll reveals and animated skills respect reduced motion.
 
 For the offline Windows package, extract the whole archive and double-click **Buka Portofolio.cmd**. Python 3 starts a server at `http://127.0.0.1:4176/` and opens the site. Keep the command window open during review. Press Ctrl+C to stop it.
 

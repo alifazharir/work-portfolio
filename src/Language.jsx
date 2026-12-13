@@ -35,7 +35,12 @@ export function Language({ children }) {
       localStorage.setItem('portfolio-language', lang)
     } catch {}
   }, [lang])
-  const t = (value) => (lang === 'id' ? (catalog?.[value] ?? value) : value)
+  const t = (value) =>
+    lang === 'id'
+      ? catalog && Object.hasOwn(catalog, value)
+        ? catalog[value]
+        : value
+      : value
   if (lang === 'id' && !catalog)
     return (
       <div className="screen-message" role="status">

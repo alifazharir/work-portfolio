@@ -22,10 +22,19 @@ function App() {
       localStorage.setItem('portfolio-theme', dark ? 'dark' : 'light')
     } catch {}
   }, [dark])
+  const admin = location.pathname.slice(base.length).startsWith('admin')
   const theme = (
     <button
       className="icon-btn"
-      aria-label={dark ? 'Use light mode' : 'Use dark mode'}
+      aria-label={
+        admin
+          ? dark
+            ? 'Gunakan mode terang'
+            : 'Gunakan mode gelap'
+          : dark
+            ? 'Use light mode'
+            : 'Use dark mode'
+      }
       onClick={() => setDark(!dark)}
     >
       {dark ? <Sun size={18} /> : <Moon size={18} />}
@@ -39,7 +48,7 @@ function App() {
     <Suspense
       fallback={
         <div className="screen-message" role="status">
-          Opening portfolio…
+          {admin ? 'Membuka studio…' : 'Opening portfolio…'}
         </div>
       }
     >

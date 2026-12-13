@@ -80,7 +80,7 @@ export default function Gallery({ row, compact = false }) {
     ...(row.image_path ? [{ path: row.image_path, caption: row.title }] : []),
     ...(row.gallery || []).map((item) => ({
       ...item,
-      caption: t(item.caption) || row.title,
+      caption: item.caption || row.title,
     })),
   ]
   if (!items.length) return null

@@ -54,7 +54,7 @@ try {
     await work.locator('h3').nth(2).innerText(),
     'Cardiovascular risk',
   )
-  assert.equal(await page.locator('#recognition .record').count(), 3)
+  assert.equal(await page.locator('#recognition .record').count(), 2)
   assert.equal(await achievements.locator('.record').count(), 3)
   await click(achievements, 'Show all')
   assert.equal(await achievements.locator('.record').count(), 7)
@@ -279,20 +279,24 @@ try {
     )
   }
   await admin.goto(base + 'admin/')
-  await heading(admin, 'Portfolio studio')
-  await admin.getByRole('button', { name: 'Edit Claim Intern' }).waitFor()
+  await heading(admin, 'Studio portofolio')
+  await admin.getByRole('button', { name: 'Sunting Claim Intern' }).waitFor()
   await capture(admin, 'studio')
-  await click(admin, 'Projects')
-  await click(admin, 'Add entry')
+  await click(admin, 'Proyek')
+  await click(admin, 'Tambah entri')
   const dialog = admin.getByRole('dialog')
   await dialog
-    .getByLabel('Title', { exact: true })
+    .getByLabel('Judul', { exact: true })
     .fill('Browser workflow check')
   await dialog
-    .getByLabel('Summary', { exact: true })
-    .fill('Local draft for the browser test.')
+    .getByLabel('Ringkasan', { exact: true })
+    .fill('Ringkasan uji yang baru.')
+  await dialog.getByLabel('Kategori', { exact: true }).fill('Proyek terapan')
   await dialog
-    .getByLabel('Image (WebP, JPEG, PNG)', { exact: false })
+    .getByLabel('Instansi atau subjudul', { exact: true })
+    .fill('Projects')
+  await dialog
+    .getByLabel('Gambar (WebP, JPEG, PNG)', { exact: false })
     .setInputFiles({
       name: 'sample.png',
       mimeType: 'image/png',
@@ -302,13 +306,13 @@ try {
       ),
     })
   await dialog
-    .getByLabel('Supporting document (PDF)', { exact: false })
+    .getByLabel('Dokumen pendukung (PDF)', { exact: false })
     .setInputFiles({
       name: 'attachment.pdf',
       mimeType: 'application/pdf',
       buffer: Buffer.from('%PDF-1.4\n%%EOF\n'),
     })
-  await dialog.getByLabel('Gallery images', { exact: false }).setInputFiles({
+  await dialog.getByLabel('Gambar galeri', { exact: false }).setInputFiles({
     name: 'example.png',
     mimeType: 'image/png',
     buffer: Buffer.from(
@@ -316,12 +320,38 @@ try {
       'base64',
     ),
   })
-  await dialog.getByLabel('Caption 1').fill('Studio gallery sample')
-  await click(dialog, 'Save changes')
+  await dialog.getByLabel('Keterangan gambar 1').fill('Research')
+  await click(dialog, 'Versi Inggris')
+  assert.equal(await dialog.locator('.form-grid').isVisible(), false)
+  assert.equal(
+    await dialog.getByLabel('Kategori dalam bahasa Inggris').inputValue(),
+    'Applied project',
+  )
+  assert.equal(
+    await dialog
+      .getByLabel('Instansi atau subjudul dalam bahasa Inggris')
+      .inputValue(),
+    '',
+  )
+  await dialog
+    .getByLabel('Ringkasan dalam bahasa Inggris')
+    .fill('Local draft for the browser test.')
+  await dialog
+    .getByLabel('Keterangan gambar 1 dalam bahasa Inggris')
+    .fill('Studio gallery sample')
+  await click(dialog, 'Teks utama')
+  assert.equal(
+    await dialog
+      .getByRole('textbox', { name: 'Ringkasan', exact: true })
+      .inputValue(),
+    'Ringkasan uji yang baru.',
+  )
+  await click(dialog, 'Versi Inggris')
+  await click(dialog, 'Simpan perubahan')
   await untilGone(dialog)
   await admin
     .getByRole('button', {
-      name: 'Publish Browser workflow check',
+      name: 'Terbitkan Browser workflow check',
       exact: true,
     })
     .waitFor()
@@ -331,13 +361,30 @@ try {
     await page.getByRole('heading', { name: 'Browser workflow check' }).count(),
     0,
   )
-  await click(admin, 'Publish Browser workflow check')
+  await click(admin, 'Terbitkan Browser workflow check')
   const card = page
     .locator('.work-card')
     .filter({ hasText: 'Browser workflow check' })
   await card.waitFor()
   await card.scrollIntoViewIfNeeded()
   await card.locator('img').waitFor()
+  await card.click()
+  const detail = page.getByRole('dialog')
+  await detail
+    .getByText('Local draft for the browser test.', { exact: true })
+    .waitFor()
+  await detail.getByText('Applied project', { exact: true }).waitFor()
+  await page.keyboard.press('Escape')
+  await click(page, 'Bahasa Indonesia')
+  await heading(page, 'Proyek')
+  await card.click()
+  await detail.getByText('Ringkasan uji yang baru.', { exact: true }).waitFor()
+  await detail.getByText('Proyek terapan', { exact: true }).waitFor()
+  await detail.getByText('Projects', { exact: true }).waitFor()
+  await detail.getByRole('button', { name: 'Research', exact: true }).waitFor()
+  await page.keyboard.press('Escape')
+  await click(page, 'English')
+  await heading(page, 'Projects')
   await card.click()
   await click(page, 'Studio gallery sample')
   await page.locator('.viewer img').waitFor()
@@ -349,12 +396,18 @@ try {
     'Browser workflow check.pdf',
   )
   await page.keyboard.press('Escape')
-  await click(admin, 'Edit Browser workflow check')
-  await click(dialog, 'Remove gallery image 1')
+  await click(admin, 'Sunting Browser workflow check')
+  await click(dialog, 'Versi Inggris')
+  assert.equal(
+    await dialog.getByLabel('Ringkasan dalam bahasa Inggris').inputValue(),
+    'Local draft for the browser test.',
+  )
+  await click(dialog, 'Teks utama')
+  await click(dialog, 'Hapus gambar galeri 1')
   await dialog
-    .getByLabel('Title', { exact: true })
+    .getByLabel('Judul', { exact: true })
     .fill('Revised browser entry')
-  await click(dialog, 'Save changes')
+  await click(dialog, 'Simpan perubahan')
   await untilGone(dialog)
   await heading(page, 'Revised browser entry')
   await page.reload()
@@ -367,33 +420,33 @@ try {
   await page.keyboard.press('Escape')
   const second = await context.newPage()
   await second.goto(base + 'admin/')
-  await click(second, 'Projects')
-  await click(second, 'Edit Revised browser entry')
-  await click(admin, 'Unpublish Revised browser entry')
+  await click(second, 'Proyek')
+  await click(second, 'Sunting Revised browser entry')
+  await click(admin, 'Jadikan draf Revised browser entry')
   await untilGone(page.getByRole('heading', { name: 'Revised browser entry' }))
-  await click(second.getByRole('dialog'), 'Save changes')
+  await click(second.getByRole('dialog'), 'Simpan perubahan')
   assert.match(
     await second.getByRole('alert').innerText(),
-    /Another tab changed/,
+    /Entri ini berubah di tab lain/,
   )
   await second.close()
   admin.once('dialog', (d) => d.accept())
-  await click(admin, 'Delete Revised browser entry')
+  await click(admin, 'Hapus Revised browser entry')
   await untilGone(
-    admin.getByRole('button', { name: 'Edit Revised browser entry' }),
+    admin.getByRole('button', { name: 'Sunting Revised browser entry' }),
   )
-  await click(admin, 'Section order')
-  await click(admin, 'Edit Achievements')
-  await dialog.getByLabel('Items shown on homepage').fill('2')
-  await click(dialog, 'Save changes')
+  await click(admin, 'Urutan bagian')
+  await click(admin, 'Sunting Prestasi')
+  await dialog.getByLabel('Jumlah yang tampil di beranda').fill('2')
+  await click(dialog, 'Simpan perubahan')
   await untilGone(dialog)
   await page.goto(base)
   await heading(page, 'Achievements')
   assert.equal(await achievements.locator('.record').count(), 2)
-  assert.equal(await page.locator('#recognition .record').count(), 3)
-  await click(admin, 'Edit Skills & tools')
-  await dialog.getByLabel('Display order').fill('-5')
-  await click(dialog, 'Save changes')
+  assert.equal(await page.locator('#recognition .record').count(), 2)
+  await click(admin, 'Sunting Keahlian & perangkat')
+  await dialog.getByLabel('Urutan tampilan').fill('-5')
+  await click(dialog, 'Simpan perubahan')
   await untilGone(dialog)
   await page.goto(base)
   await heading(page, 'Alif Azhari.')
@@ -401,7 +454,7 @@ try {
     await page.locator('main>.section').first().getAttribute('id'),
     'skills',
   )
-  await click(admin, 'Unpublish Skills & tools')
+  await click(admin, 'Jadikan draf Keahlian & perangkat')
   await untilGone(page.locator('#skills'))
   const visitor = await browser.newContext(),
     fresh = await visitor.newPage()

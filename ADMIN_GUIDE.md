@@ -1,42 +1,51 @@
-# Using the local portfolio studio
+# Panduan Studio portofolio
 
-Open **Studio lokal** in the footer or append `admin/` to the site’s base path. Anyone can open this browser-local demo. All changes, including publishing, affect only the current browser profile, origin and site path. The studio has no sign-in or connection to a shared database.
+Buka **Studio lokal** di bagian bawah portofolio atau buka `admin/`. Studio memakai bahasa Indonesia, termasuk saat halaman publik sedang dalam mode EN. Semua perubahan dan berkas hanya tersimpan di profil peramban, alamat situs, dan jalur situs yang sama. Siapa pun dapat membuka simulasi lokal ini. Belum ada akun admin atau basis data bersama.
 
-## Work and organizations
+## Menulis dalam dua bahasa
 
-Use **Experience → Add entry** for employment, internships and teaching roles. Enter a title, organization, period and summary. Use **Timeline start (YYYY-MM)** for the chronological position. The latest role sits at the right. Add one responsibility per line under **Details**.
+1. Buka koleksi, lalu pilih **Tambah entri** atau ikon pensil untuk menyunting entri yang ada.
+2. Isi **Teks utama** dalam bahasa Indonesia. Tulis judul seperti *Claim Intern* langsung dalam bahasa Inggris jika ingin mempertahankannya. Mode ID menampilkan isi kolom ini apa adanya.
+3. Buka **Versi Inggris** untuk memeriksa teks di halaman EN. Setiap kolom menampilkan teks utama sebagai acuan. Padanan yang sudah tersedia untuk frasa Indonesia yang sama persis akan terisi saat kamu menulis frasa tersebut. Untuk kalimat baru, isi terjemahan sendiri atau klik **Terjemahkan** jika peramban mendukung penerjemahan Indonesia ke Inggris. Peramban mungkin perlu mengunduh paket bahasa.
+4. Kosongkan kolom Inggris untuk memakai teks utama di kedua bahasa. Perubahan di kolom Inggris hanya berlaku di mode EN. Saat kamu mengganti teks utama, periksa kembali versi Inggris untuk bagian itu karena terjemahan lama bisa kehilangan konteks.
+5. Pilih **Simpan perubahan**, lalu periksa mode ID dan EN di tab portofolio. Kamu dapat beralih tab bahasa sambil mengisi formulir tanpa kehilangan lampiran.
 
-Use **Organizations & service** for association roles, committee work and volunteering. Enter the full role under **Title** and a shorter version under **Card title** when useful. The card displays the role, organization and period. Clicking it reveals the full title, description, duties, tags and any supporting media.
+Contoh untuk pengalaman kerja
 
-Keep **Published** unchecked to save a draft. Select **Save changes**, then publish the row to preview it in another tab. An entry about a draft manuscript can be publicly visible. Its **Activity status** describes the work itself.
+| Kolom | Teks utama | Versi Inggris | Tampilan ID | Tampilan EN |
+| --- | --- | --- | --- | --- |
+| Judul | Claim Intern | Kosongkan | Claim Intern | Claim Intern |
+| Kategori | Magang | Internship | Magang | Internship |
 
-## Edit, unpublish and delete
+Tulis satu paragraf rincian atau satu topik per baris. Setiap baris dan keterangan gambar dapat memiliki padanan sendiri. Entri **Tautan kontak** menggunakan nama layanan dan alamat yang sama untuk kedua bahasa.
 
-Use the pencil to edit, the eye to change visibility and the trash control to delete. Deletion requires confirmation. Draft rows stay in the studio. Unpublishing the final visible entry hides the corresponding section. If another tab has changed a row you are editing, reopen it to see the new version before saving.
+## Menampilkan dan menyembunyikan konten
 
-In **Section order**, lower numbers appear earlier. Each collection also has its own display order. **Contact** always occupies the footer. Its visibility setting controls the footer group and its menu link. The profile in **About** supplies the homepage name and introduction.
+- Biarkan **Terbit** tanpa centang untuk menyimpan draf. Ikon mata mengatur apakah entri muncul di pratinjau lokal. **Status kegiatan** menjelaskan status pekerjaan, misalnya sedang berjalan.
+- Ikon tempat sampah menghapus entri setelah konfirmasi. Jika ada perubahan di tab lain, tutup penyunting dan pilih **Muat ulang** sebelum melanjutkan.
+- Di **Urutan bagian**, angka lebih kecil tampil lebih dahulu. Bagian tanpa entri terbit disembunyikan. **Kontak** selalu berada di bagian bawah. Profil menyediakan nama dan pengantar di beranda.
+- Di **Pengalaman kerja**, isi **Awal linimasa** dengan tahun dan bulan, misalnya `2026-02`. Peran terbaru muncul di kanan. Di **Organisasi & pengabdian**, gunakan **Judul kartu** untuk menyingkat nama peran. Pengunjung dapat membuka kartu untuk melihat rinciannya.
 
-For projects or research, select **Featured** to place a record first in Selected work. Use **Card title** to abbreviate a long title. Use **Resource URL** and **Resource link text** for references, and the repository and demo URL fields for projects. **Type / Jenis** controls the category beside a certification or achievement. Dates are in the expanded view.
+## Karya, sertifikasi, dan prestasi
 
-## Homepage previews
+Di **Urutan bagian**, sunting **Karya pilihan** atau **Prestasi** lalu isi **Jumlah yang tampil di beranda** dengan bilangan bulat positif. Nilai awal keduanya tiga. Pengunjung dapat membuka seluruh daftar lalu meringkasnya kembali. Halaman terpisah menampilkan seluruh daftar. Semua sertifikasi yang terbit langsung tampil.
 
-In **Section order**, edit **Selected work** or **Achievements** and set **Items shown on homepage** to a positive whole number. Both default to three. The visitor can use **Show all** to expand the current list or filter, and **Show less** to collapse it. Separate pages always show the full selection. **Certifications** has its own visibility control and shows all published entries.
+**Karya pilihan** menggabungkan proyek dan publikasi. Entri **Unggulan** didahulukan, kemudian setiap kelompok mengikuti **Urutan tampilan**. Urutan awalnya analisis survival, FINDES, dan risiko kardiovaskular. Untuk prestasi, gunakan **Urutan tampilan**. Kolom **Jenis** menentukan kategori di samping sertifikasi atau prestasi, sedangkan tanggal muncul di rincian.
 
-The homepage combines projects and publications. Featured entries come first, followed by other entries, each group in display order. The starting order is survival analysis, FINDES and cardiovascular risk. Change **Featured** and **Display order** in Projects or Publications to adjust the preview. For Achievements, change **Display order** alone.
+Gunakan **URL sumber** dan **Teks tautan sumber** untuk referensi. Pada proyek, kamu juga bisa mencantumkan URL repositori dan demo.
 
-## Images and documents
+## Foto dan dokumen
 
-- Use **Featured photos** for the formal portrait and activity photos shown on the homepage. The first published image appears initially. Use the dots below it to switch images. Enter a descriptive title for accessibility.
-- Use **Gallery images** in experiences, organizations, projects, publications, certifications or achievements to add one or more JPEG, PNG or WebP files. Each image may be up to 5 MB. Add a short descriptive caption to each image. Remove individual items with the trash control beside the caption and save.
-- Where available, the primary image also appears in the viewer. A separate **Supporting document** field accepts one PDF up to 5 MB.
-- Images and files are committed with the record when saved. Uploading a file does not change the JSON or the files shipped in the site. Keep private identifiers out of all media intended for publication.
+- **Foto pilihan** memuat potret dan foto kegiatan di beranda. Foto terbit pertama tampil saat halaman dibuka. Isi judul deskriptif sebagai teks alternatif.
+- Gunakan **Gambar galeri** untuk melampirkan satu atau beberapa berkas JPEG, PNG, atau WebP pada pengalaman kerja, organisasi, proyek, publikasi, sertifikasi, atau prestasi. Ukuran maksimum 5 MB per gambar. Isi keterangannya. Untuk menghapus satu gambar, klik ikon tempat sampah di samping keterangannya dan simpan.
+- Bila ada, gambar utama muncul sebelum galeri. Kolom **Dokumen pendukung** menerima satu PDF hingga 5 MB. Pastikan media yang akan dibagikan aman untuk dilihat publik.
 
-## Numbers and footer icons
+## Angka dan kontak
 
-Use **Homepage numbers** to add a value, label and display order. Values can include a decimal, percent sign or trailing plus sign.
+Di **Angka di beranda**, sunting **Jumlah Proyek**. Centang **Hitung proyek terbit secara otomatis** untuk menghitung seluruh proyek yang terbit. Hapus centang untuk mengisi nilai sendiri. Jumlah ujian PAI diisi manual. Angka dapat memuat desimal, persen, atau tanda tambah di akhir.
 
-In **Contact links**, edit the existing **LinkedIn**, **GitHub** or **WhatsApp** entry to change its destination. Publish a contact titled **Email** with a public `mailto:` link or **ORCID** with a profile URL to activate its icon. Only add approved public destinations. The email and ORCID icons are inactive until configured.
+Di **Tautan kontak**, sunting tujuan LinkedIn, GitHub, atau WhatsApp. Untuk mengaktifkan ikon lain, terbitkan entri berjudul **Email** dengan alamat `mailto:` atau **ORCID** dengan URL profil.
 
-## Lasting changes
+## Penyimpanan
 
-Changes in this demo can be lost if browser storage is cleared. Maintain shared source records in `public/content/records.json` and translations in `public/content/id.json`. Place reviewed images under `public/media/` and reference the files by their site-relative paths. Rebuild to share those changes. The future Supabase phase will introduce authenticated, shared publishing.
+Menghapus data situs dapat menghilangkan perubahan lokal. Untuk memperbarui versi yang dibagikan, kelola data sumber di `public/content/records.json` dan `public/content/sections.json`. Simpan padanan Inggris dalam `en` dan keterangan Inggris gambar dalam `caption_en`. Simpan media publik di `public/media/`, lalu bangun ulang situs. Integrasi Supabase ditunda.

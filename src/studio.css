@@ -1,0 +1,62 @@
+.editor .form-grid[hidden] {
+  display: none;
+}
+.editor .form-grid,
+.editor .form-grid > *,
+.admin-row > div:first-child,
+.translation-field {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.editor-language {
+  margin: 16px 0 20px;
+}
+.editor-language .filters {
+  display: inline-flex;
+}
+.editor-language p,
+.english-fields > p,
+.translation-field p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin-top: 9px;
+}
+.english-fields {
+  display: grid;
+  gap: 18px;
+}
+.english-fields > p {
+  margin-top: 0;
+}
+.translation-field .line-between {
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 0;
+}
+.translation-field strong {
+  font-size: 13px;
+}
+.translation-field p {
+  margin: 5px 0 8px;
+  white-space: pre-wrap;
+}
+.translation-field .text-link {
+  font-size: 12px;
+}
+.manager > .line-between,
+.editor .form-actions {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+@media (max-width: 420px) {
+  .editor .dialog-content {
+    padding-inline: 16px;
+  }
+  .editor .btn {
+    padding-inline: 12px;
+  }
+  .editor-language .filters button {
+    padding-inline: 8px;
+  }
+}

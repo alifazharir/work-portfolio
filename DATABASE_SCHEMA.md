@@ -2,7 +2,7 @@
 
 ## Frontend data model
 
-The shared content files contain 48 records and eight section definitions. The contact collection includes LinkedIn, GitHub and WhatsApp. Stable UUIDs identify records. Section keys identify fixed presentation components. A row’s period and status describe the activity. The published flag controls portfolio visibility independently.
+The shared content files contain 47 records and eight section definitions. The contact collection includes LinkedIn, GitHub and WhatsApp. Stable UUIDs identify records. Section keys identify fixed presentation components. A row’s period and status describe the activity. The published flag controls portfolio visibility independently.
 
 | Table or collection | Public section | Content |
 | --- | --- | --- |
@@ -13,7 +13,7 @@ The shared content files contain 48 records and eight section definitions. The c
 | experiences | experience | Employment and teaching roles, dates and responsibilities. |
 | projects | work | Applied projects with optional repository and demo links. |
 | publications | work | Published work and manuscripts with status, methods, summaries and optional resource links. |
-| certifications | recognition | Professional exams, training and internship certificates, displayed in full. |
+| certifications | recognition | Professional exams and training, displayed in full. Internship certificates belong to their respective experience galleries. |
 | achievements | achievements | Awards, conference presentations and competitions. |
 | activities | activities | Organizational positions, service and committees. |
 | skills | skills | Named competency groups and their items. |
@@ -22,11 +22,20 @@ The shared content files contain 48 records and eight section definitions. The c
 
 Records share `id`, `section_key`, `title`, `short_title`, `subtitle`, `category`, `period`, `location`, `status`, `summary`, `details[]`, `tags[]`, `highlight`, `link_url`, `repo_url`, `demo_url`, `artwork`, `image_path`, `file_path`, `featured`, `published`, `sort_order` and `updated_at`. The editor exposes the fields used by each presentation. Text dates preserve the precision provided by the CV. The updated timestamp identifies a content revision.
 
+For metrics, `auto_projects` counts published projects, excluding drafts and publications. The stored `highlight` remains available for manual mode.
+
 Homepage numbers store their labels in `title` and numeric display values in `highlight`. Education uses `highlight_label` for the grade scale. Work roles sort by `start_month` (YYYY-MM). Work roles and organizations can supply `institution_logo` as a filename in `public/icons/`. Optional `link_label` overrides the default reference text. The work grid places featured entries first. The portfolio omits sections without visible records. Contacts remain in the footer.
 
-Projects, publications, experiences, activities, certifications and achievements may include an ordered `gallery` of objects shaped like `{"path":"media/presenter.jpg","caption":"MSSS 2026 presenter certificate"}`. Shared media paths resolve relative to the configured site base. Browser-local images use generated file keys in IndexedDB. The viewer shows an optional primary image before the gallery. The gallery and captions can be edited independently of the primary image and PDF.
+Projects, publications, experiences, activities, certifications and achievements may include an ordered `gallery` of objects shaped like `{"path":"media/presenter.jpg","caption":"Sertifikat pemakalah MSSS 2026","caption_en":"MSSS 2026 presenter certificate"}`. Shared media paths resolve relative to the configured site base. Browser-local images use generated file keys in IndexedDB. The viewer shows an optional primary image before the gallery. The gallery and captions can be edited independently of the primary image and PDF.
 
-The supported illustration codes are `grid`, `finance`, `forecast`, `survival`, `spatial`, `pension`, `pulse`, `efficiency`, `regression` and `gdp`. Indonesian translations for source strings and gallery captions live in `public/content/id.json`.
+The supported illustration codes are `grid`, `finance`, `forecast`, `survival`, `spatial`, `pension`, `pulse`, `efficiency`, `regression` and `gdp`. Fixed interface labels and translated skill icon names use `public/content/id.json`.
+
+## Bilingual records
+
+- Each record and section stores primary content directly in its original fields. The Indonesian view renders this content verbatim, including English names or titles. Optional `en` fields supply English text for the same record. An empty object means both views use the same text.
+- `en` may override only the text keys in `src/data/localization.mjs`. Lists such as `tags` and `details` keep the same number and order of lines, retaining the original where no translation is provided. IDs, links, dates used for sorting, numbers, media paths and publishing controls are shared.
+- Each gallery item stores `caption` and an optional `caption_en`. Missing translations fall back to the primary caption. Legacy local records without `en` recover the primary text of unchanged fields from the bundled record, keeping local edits.
+- For a future database adapter, store an optional JSONB object of English fields per record and section plus a nullable English caption on media. Validate translation keys and array lengths before publishing. No migration is required for the local editor.
 
 ## Service contract
 
