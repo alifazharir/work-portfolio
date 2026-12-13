@@ -1,0 +1,60 @@
+[
+  {
+    "key": "work",
+    "title": "Selected work",
+    "published": true,
+    "sort_order": 10,
+    "updated_at": "2026-12-13T00:00:00.000Z",
+    "home_limit": 3
+  },
+  {
+    "key": "experience",
+    "title": "Work experience",
+    "published": true,
+    "sort_order": 20,
+    "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "key": "about",
+    "title": "About",
+    "published": true,
+    "sort_order": 0,
+    "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "key": "recognition",
+    "title": "Certifications",
+    "published": true,
+    "sort_order": 40,
+    "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "key": "achievements",
+    "title": "Achievements",
+    "published": true,
+    "sort_order": 45,
+    "home_limit": 3,
+    "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "key": "activities",
+    "title": "Organizations & service",
+    "published": true,
+    "sort_order": 50,
+    "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "key": "skills",
+    "title": "Skills & tools",
+    "published": true,
+    "sort_order": 60,
+    "updated_at": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "key": "contact",
+    "title": "Contact",
+    "published": true,
+    "sort_order": 70,
+    "updated_at": "2026-12-13T00:00:00.000Z"
+  }
+]

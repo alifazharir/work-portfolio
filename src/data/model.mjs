@@ -1,0 +1,129 @@
+export const grouping = {
+  profile: 'about',
+  metrics: 'about',
+  photos: 'about',
+  education: 'about',
+  experiences: 'experience',
+  projects: 'work',
+  publications: 'work',
+  certifications: 'recognition',
+  achievements: 'achievements',
+  skills: 'skills',
+  activities: 'activities',
+  social_links: 'contact',
+}
+export const collections = [...Object.keys(grouping), 'sections']
+export function rowKey(kind, row) {
+  return kind + ':' + (kind === 'sections' ? row.key : row.id)
+}
+export function safeLink(value, email = false) {
+  if (!value) return ''
+  try {
+    const url = new URL(value)
+    if (url.protocol === 'https:' || (email && url.protocol === 'mailto:'))
+      return url.href
+  } catch {}
+  return ''
+}
+export function mergeRows(seed, kind, changes) {
+  const map = new Map(seed[kind].map((row) => [rowKey(kind, row), row]))
+  changes
+    .filter((change) => change.kind === kind)
+    .forEach((change) => {
+      if (change.row) {
+        // Preserve local edits from before achievements had a separate section.
+        const row = change.row
+        if (kind === 'achievements' && row.section_key === 'recognition')
+          map.set(change.key, { ...row, section_key: 'achievements' })
+        else if (
+          kind === 'sections' &&
+          row.key === 'recognition' &&
+          row.title === 'Credentials & achievements'
+        )
+          map.set(change.key, { ...row, title: 'Certifications' })
+        else map.set(change.key, row)
+      } else map.delete(change.key)
+    })
+  return [...map.values()].sort(
+    (a, b) =>
+      a.sort_order - b.sort_order ||
+      rowKey(kind, a).localeCompare(rowKey(kind, b)),
+  )
+}
+export function publicSnapshot(seed, changes) {
+  const sections = mergeRows(seed, 'sections', changes).filter(
+    (row) => row.published,
+  )
+  const visible = new Set(sections.map((s) => s.key))
+  const entries = Object.keys(grouping)
+    .flatMap((kind) =>
+      mergeRows(seed, kind, changes)
+        .filter(
+          (row) =>
+            row.published &&
+            visible.has(row.section_key) &&
+            (kind !== 'social_links' || safeLink(row.link_url, true)),
+        )
+        .map((row) => ({ ...row, collection: kind })),
+    )
+    .sort((a, b) => a.sort_order - b.sort_order || a.id.localeCompare(b.id))
+  return {
+    sections: sections.filter((s) =>
+      entries.some((r) => r.section_key === s.key),
+    ),
+    entries,
+  }
+}
+export function createRow(kind) {
+  if (!(kind in grouping)) throw new Error('Unknown content collection.')
+  return {
+    id: crypto.randomUUID(),
+    section_key: grouping[kind],
+    title: '',
+    short_title: '',
+    subtitle: '',
+    category: '',
+    period: '',
+    location: '',
+    status: '',
+    summary: '',
+    details: [],
+    tags: [],
+    highlight: '',
+    link_url: '',
+    repo_url: '',
+    demo_url: '',
+    artwork: 'grid',
+    image_path: '',
+    file_path: '',
+    featured: false,
+    published: false,
+    sort_order: 100,
+  }
+}
+export function validateRow(kind, row) {
+  if (!row.title.trim() || row.title.length > 400)
+    throw new Error('Enter a title between 1 and 400 characters.')
+  if (
+    !Number.isSafeInteger(row.sort_order) ||
+    Math.abs(row.sort_order) > 2147483647
+  )
+    throw new Error('Use a whole number for display order.')
+  if (kind === 'metrics' && !/^\d+(?:[.,]\d+)?(?:[+%])?$/.test(row.highlight))
+    throw new Error('Use a number, optionally followed by + or %.')
+  if (kind === 'sections') {
+    if (
+      row.home_limit != null &&
+      (!Number.isSafeInteger(row.home_limit) || row.home_limit < 1)
+    )
+      throw new Error('Enter a positive whole number for the homepage limit.')
+    return
+  }
+  for (const key of ['link_url', 'repo_url', 'demo_url']) {
+    if (
+      (row[key] || (key === 'link_url' && kind === 'social_links')) &&
+      !safeLink(row[key], kind === 'social_links')
+    )
+      throw new Error('Use an HTTPS URL or a mailto contact link.')
+  }
+}
