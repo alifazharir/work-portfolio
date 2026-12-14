@@ -28,6 +28,10 @@ Tulis satu paragraf rincian atau satu topik per baris. Setiap baris dan keterang
 
 ## Karya, sertifikasi, dan prestasi
 
+Di **Proyek**, seret gagang enam titik di kiri judul atau fokuskan gagang dan gunakan tombol panah atas atau bawah. Urutan langsung tersimpan di peramban. Publikasi tetap menempati posisinya dan status unggulan mengikuti posisi.
+
+Untuk menyusun keduanya sekaligus, pilih **Proyek** atau **Publikasi**, lalu **Atur urutan**. Seret gagang di kiri dengan mouse atau jari. Tombol panah juga dapat memindahkan karya satu posisi. Daftar ini mencakup draf dan kedua jenis karya. Posisi **Unggulan** tetap di atas sehingga karya yang bertukar posisi melewati batas tersebut juga bertukar status unggulan. Pilih **Simpan urutan** untuk memperbarui pratinjau lokal atau **Batal** untuk membuang perubahan.
+
 Di **Urutan bagian**, sunting **Karya pilihan** atau **Prestasi** lalu isi **Jumlah yang tampil di beranda** dengan bilangan bulat positif. Nilai awal keduanya tiga. Pengunjung dapat membuka seluruh daftar lalu meringkasnya kembali. Halaman terpisah menampilkan seluruh daftar. Semua sertifikasi yang terbit langsung tampil.
 
 **Karya pilihan** menggabungkan proyek dan publikasi. Entri **Unggulan** didahulukan, kemudian setiap kelompok mengikuti **Urutan tampilan**. Urutan awalnya analisis survival, FINDES, dan risiko kardiovaskular. Untuk prestasi, gunakan **Urutan tampilan**. Kolom **Jenis** menentukan kategori di samping sertifikasi atau prestasi, sedangkan tanggal muncul di rincian.

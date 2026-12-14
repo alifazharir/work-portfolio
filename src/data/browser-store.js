@@ -7,6 +7,8 @@ import {
   publishedProjects,
   rowKey,
   validateRow,
+  workOrder,
+  orderChanges,
 } from './model.mjs'
 
 const base = import.meta.env.BASE_URL
@@ -201,6 +203,37 @@ export const browserPortfolio = {
       ? base + path
       : ''
   },
+  async workOrder() {
+    return workOrder(await seed(), await get('changes'))
+  },
+  async saveWorkOrder(previous, ids) {
+    const [initial, db] = await Promise.all([seed(), database()])
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction('changes', 'readwrite')
+      const store = tx.objectStore('changes')
+      const read = store.getAll()
+      let failure
+      read.onsuccess = () => {
+        try {
+          for (const change of orderChanges(
+            initial,
+            read.result,
+            previous,
+            ids,
+          ))
+            store.put(change)
+        } catch (error) {
+          failure = error
+          tx.abort()
+        }
+      }
+      tx.onabort = () => reject(failure || tx.error)
+      tx.oncomplete = () => {
+        notify()
+        resolve()
+      }
+    })
+  },
   async snapshot() {
     const content = await seed()
     // A browser that disables storage can still display the public seed.
@@ -213,7 +246,10 @@ export const browserPortfolio = {
   async list(kind, { page = 0, size = 20 } = {}) {
     const [initial, changes] = await Promise.all([seed(), get('changes')])
     const rows = mergeRows(initial, kind, changes)
+    if (kind === 'projects')
+      rows.sort((a, b) => Number(b.featured) - Number(a.featured))
     return {
+      work: kind === 'projects' ? workOrder(initial, changes) : undefined,
       rows: rows.slice(page * size, (page + 1) * size),
       count: rows.length,
       glossary: glossaryFor(initial),

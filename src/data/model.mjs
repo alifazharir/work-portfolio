@@ -152,3 +152,75 @@ export function validateRow(kind, row) {
       throw new Error('Gunakan tautan HTTPS atau tautan kontak mailto.')
   }
 }
+
+export function workOrder(seed, changes) {
+  return ['projects', 'publications']
+    .flatMap((kind) =>
+      mergeRows(seed, kind, changes).map(
+        ({
+          id,
+          title,
+          short_title,
+          featured,
+          sort_order,
+          updated_at,
+          published,
+        }) => ({
+          id,
+          title: short_title || title,
+          featured,
+          sort_order,
+          updated_at,
+          published,
+          kind,
+        }),
+      ),
+    )
+    .sort(
+      (a, b) =>
+        Number(b.featured) - Number(a.featured) ||
+        a.sort_order - b.sort_order ||
+        a.id.localeCompare(b.id),
+    )
+}
+
+export function orderChanges(seed, changes, previous, ids) {
+  const current = workOrder(seed, changes)
+  if (
+    current.length !== previous.length ||
+    current.some(
+      (row, i) =>
+        row.id !== previous[i].id || row.updated_at !== previous[i].updated_at,
+    )
+  )
+    throw new Error(
+      'Daftar karya berubah di tab lain. Batalkan dan buka kembali pengaturan urutan.',
+    )
+  const byId = new Map(
+    ['projects', 'publications'].flatMap((kind) =>
+      mergeRows(seed, kind, changes).map((row) => [row.id, { kind, row }]),
+    ),
+  )
+  if (
+    ids.length !== current.length ||
+    new Set(ids).size !== ids.length ||
+    ids.some((id) => !byId.has(id))
+  )
+    throw new Error('Daftar karya tidak lengkap.')
+  return ids.flatMap((id, i) => {
+    const { kind, row } = byId.get(id)
+    const featured = current[i].featured
+    const sort_order = (i + 1) * 10
+    if (row.featured === featured && row.sort_order === sort_order) return []
+    const updated_at = new Date(
+      Math.max(Date.now(), (Date.parse(row.updated_at) || 0) + 1),
+    ).toISOString()
+    return [
+      {
+        key: rowKey(kind, row),
+        kind,
+        row: { ...row, featured, sort_order, updated_at },
+      },
+    ]
+  })
+}

@@ -11,6 +11,7 @@ import {
 import { portfolio } from './data/service'
 import { MediaImage } from './Media'
 import './studio.css'
+import WorkOrder, { OrderGrip } from './WorkOrder'
 import { EnglishFields } from './EnglishFields'
 import { translationDraft } from './data/localization.mjs'
 import { base, safeLink } from './settings'
@@ -498,6 +499,8 @@ function Editor({ kind, row, onClose, onSave, projectCount, glossary }) {
   )
 }
 function Manager({ kind }) {
+  const [work, setWork] = useState([])
+  const [ordering, setOrdering] = useState(false)
   const [rows, setRows] = useState([]),
     [count, setCount] = useState(0),
     [glossary, setGlossary] = useState(new Map()),
@@ -515,16 +518,17 @@ function Manager({ kind }) {
   }, [kind])
   const sections = kind === 'sections',
     pk = sections ? 'key' : 'id',
-    size = 20
+    size = kind === 'projects' ? Number.MAX_SAFE_INTEGER : 20
   useEffect(() => {
     let active = true
     setLoading(true)
     setError('')
     portfolio
       .list(kind, { page, size })
-      .then(({ rows: data, count, projectCount, glossary }) => {
+      .then(({ rows: data, count, projectCount, glossary, work }) => {
         if (active) setProjectCount(projectCount ?? 0)
         if (!active) return
+        setWork(work)
         setGlossary(glossary)
         setCount(count)
         setRows(data)
@@ -546,6 +550,28 @@ function Manager({ kind }) {
     setEditor(undefined)
     setNotice(msg)
     reload((n) => n + 1)
+  }
+  async function moveProject(from, to) {
+    if (pending || loading || from === to || to < 0 || to >= rows.length) return
+    const next = rows.slice()
+    next.splice(to, 0, ...next.splice(from, 1))
+    let index = 0
+    const ids = work.map((item) =>
+      item.kind === 'projects' ? next[index++].id : item.id,
+    )
+    setPending(true)
+    setRows(next)
+    setError('')
+    try {
+      await portfolio.saveWorkOrder(work, ids)
+      refresh('Urutan proyek tersimpan di peramban ini.')
+    } catch (e) {
+      setRows(rows)
+      setNotice('')
+      setError(asError(e))
+    } finally {
+      setPending(false)
+    }
   }
   async function update(row, remove = false) {
     if (
@@ -578,6 +604,14 @@ function Manager({ kind }) {
   }
   return (
     <section className="manager">
+      {ordering && (
+        <WorkOrder
+          close={(saved) => {
+            setOrdering(false)
+            if (saved) refresh('Urutan karya tersimpan di peramban ini.')
+          }}
+        />
+      )}
       <div className="line-between">
         <h2>{labels[kind]}</h2>
         {!sections && (kind !== 'profile' || !count) && (
@@ -599,8 +633,16 @@ function Manager({ kind }) {
       )}
       {['projects', 'publications'].includes(kind) && (
         <p>
-          Karya unggulan tampil lebih dulu. Urutan tampilan berlaku untuk proyek
-          dan publikasi sekaligus.
+          {kind === 'projects'
+            ? 'Seret enam titik untuk mengurutkan proyek. Urutan otomatis tersimpan. Status unggulan mengikuti posisi. Untuk menggeser publikasi juga, pilih Atur urutan.'
+            : 'Karya unggulan tampil lebih dulu. Urutan tampilan berlaku untuk proyek dan publikasi sekaligus.'}
+          <button
+            className="btn secondary order-open"
+            disabled={pending || loading}
+            onClick={() => setOrdering(true)}
+          >
+            Atur urutan
+          </button>
         </p>
       )}
       {kind === 'certifications' && (
@@ -633,59 +675,70 @@ function Manager({ kind }) {
         </p>
       )}
       {!loading && !error && !rows.length && <p>Belum ada entri.</p>}
-      {rows.map((row) => (
-        <article className="admin-row" key={row[pk]}>
-          <div>
-            <div className="micro">
-              {row.published ? 'Terbit' : 'Draf'} · Urutan {row.sort_order}
-              {sections &&
-                ['work', 'achievements'].includes(row.key) &&
-                ' · Batas beranda ' + (row.home_limit ?? 3)}
-              {row.featured &&
-                ['projects', 'publications'].includes(kind) &&
-                ' · Unggulan'}
-            </div>
-            <h3>{row.title}</h3>
-            {kind === 'metrics' && (
-              <small>
-                {row.auto_projects
-                  ? projectCount + ' · Otomatis'
-                  : row.highlight + ' · Manual'}
-              </small>
+      <div className={kind === 'projects' ? 'project-rows' : undefined}>
+        {rows.map((row, i) => (
+          <article className="admin-row" key={row[pk]}>
+            {kind === 'projects' && rows.length > 1 && (
+              <OrderGrip
+                inline
+                title={row.title}
+                i={i}
+                busy={pending || loading}
+                move={moveProject}
+              />
             )}
-          </div>
-          <div className="row-tools">
-            <button
-              className="icon-btn"
-              aria-label={'Sunting ' + row.title}
-              disabled={pending || loading}
-              onClick={() => setEditor(row)}
-            >
-              <FilePenLine size={16} />
-            </button>
-            <button
-              className="icon-btn"
-              aria-label={
-                (row.published ? 'Jadikan draf ' : 'Terbitkan ') + row.title
-              }
-              disabled={pending || loading}
-              onClick={() => update(row)}
-            >
-              {row.published ? <EyeOff size={16} /> : <Eye size={16} />}
-            </button>
-            {!sections && (
+            <div>
+              <div className="micro">
+                {row.published ? 'Terbit' : 'Draf'} · Urutan {row.sort_order}
+                {sections &&
+                  ['work', 'achievements'].includes(row.key) &&
+                  ' · Batas beranda ' + (row.home_limit ?? 3)}
+                {row.featured &&
+                  ['projects', 'publications'].includes(kind) &&
+                  ' · Unggulan'}
+              </div>
+              <h3>{row.title}</h3>
+              {kind === 'metrics' && (
+                <small>
+                  {row.auto_projects
+                    ? projectCount + ' · Otomatis'
+                    : row.highlight + ' · Manual'}
+                </small>
+              )}
+            </div>
+            <div className="row-tools">
               <button
                 className="icon-btn"
-                aria-label={'Hapus ' + row.title}
+                aria-label={'Sunting ' + row.title}
                 disabled={pending || loading}
-                onClick={() => update(row, true)}
+                onClick={() => setEditor(row)}
               >
-                <Trash2 size={16} />
+                <FilePenLine size={16} />
               </button>
-            )}
-          </div>
-        </article>
-      ))}
+              <button
+                className="icon-btn"
+                aria-label={
+                  (row.published ? 'Jadikan draf ' : 'Terbitkan ') + row.title
+                }
+                disabled={pending || loading}
+                onClick={() => update(row)}
+              >
+                {row.published ? <EyeOff size={16} /> : <Eye size={16} />}
+              </button>
+              {!sections && (
+                <button
+                  className="icon-btn"
+                  aria-label={'Hapus ' + row.title}
+                  disabled={pending || loading}
+                  onClick={() => update(row, true)}
+                >
+                  <Trash2 size={16} />
+                </button>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
       {count > size && (
         <div className="form-actions">
           <button disabled={!page || loading} onClick={() => setPage(page - 1)}>

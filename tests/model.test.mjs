@@ -16,6 +16,8 @@ import {
   rowKey,
   safeLink,
   validateRow,
+  workOrder,
+  orderChanges,
 } from '../src/data/model.mjs'
 const json = async (name) =>
   JSON.parse(
@@ -219,4 +221,31 @@ test('opening and saving any bundled entry keeps both language variants', () => 
     assert.deepEqual(draft.en, row.en, row.title)
     assert.deepEqual(draft.images, row.gallery || [], row.title)
   }
+})
+
+test('reordering preserves featured slots, handles drafts and rejects stale orders', () => {
+  const before = workOrder(seed, [])
+  const ids = before.map((r) => r.id).reverse()
+  const changes = orderChanges(seed, [], before, ids)
+  const after = workOrder(seed, changes)
+  assert.deepEqual(
+    after.map((r) => r.id),
+    ids,
+  )
+  assert.deepEqual(
+    after.map((r) => r.featured),
+    before.map((r) => r.featured),
+  )
+  assert.throws(() => orderChanges(seed, changes, before, ids))
+  assert.throws(() => orderChanges(seed, [], before, ids.slice(1)))
+  const draft = { ...seed.projects[0], published: false }
+  const modified = [
+    { kind: 'projects', key: rowKey('projects', draft), row: draft },
+  ]
+  const ordered = orderChanges(seed, modified, workOrder(seed, modified), ids)
+  assert.equal(
+    workOrder(seed, [...modified, ...ordered]).find((r) => r.id === draft.id)
+      .published,
+    false,
+  )
 })
