@@ -1,3 +1,4 @@
+import cvDefaults from './cv.json'
 import { glossaryFor } from './localization.mjs'
 import {
   collections,
@@ -241,7 +242,47 @@ export const browserPortfolio = {
     try {
       changes = await get('changes')
     } catch {}
-    return publicSnapshot(content, changes)
+    const view = publicSnapshot(content, changes)
+    const profile = view.entries.find((row) => row.collection === 'profile')
+    if (profile && !profile.full_name && profile.id === content.profile[0]?.id)
+      profile.full_name = content.profile[0].full_name
+    const cv = changes.find((change) => change.key === 'cv:versions')
+    return {
+      ...view,
+      versions: cv?.versions ?? cvDefaults,
+      cvRevision: cv?.revision ?? null,
+    }
+  },
+  async saveVersions(versions, revision) {
+    const db = await database()
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction('changes', 'readwrite')
+      const store = tx.objectStore('changes')
+      const key = 'cv:versions'
+      const read = store.get(key)
+      const next = crypto.randomUUID()
+      let conflict = false
+      read.onsuccess = () => {
+        if ((read.result?.revision ?? null) !== revision) {
+          conflict = true
+          tx.abort()
+          return
+        }
+        store.put({ key, versions, revision: next })
+      }
+      tx.onabort = () =>
+        reject(
+          new Error(
+            conflict
+              ? 'Versi CV sudah berubah di tab lain. Muat ulang sebelum menyimpan.'
+              : 'CV gagal disimpan. Periksa ruang penyimpanan peramban.',
+          ),
+        )
+      tx.oncomplete = () => {
+        notify()
+        resolve(next)
+      }
+    })
   },
   async list(kind, { page = 0, size = 20 } = {}) {
     const [initial, changes] = await Promise.all([seed(), get('changes')])

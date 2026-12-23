@@ -1,0 +1,92 @@
+[
+  {
+    "id": "actuarial-pricing",
+    "name": "Actuarial Pricing",
+    "description": "Mahasiswa Ilmu Aktuaria Universitas Hasanuddin dengan pengalaman menyiapkan data untuk penetapan premi reasuransi jiwa dan kesehatan di IndonesiaRe serta memeriksa berkas klaim di BPJS Kesehatan. Menggunakan Excel, Python, dan R untuk validasi data, pemodelan risiko, dan analisis survival.",
+    "description_en": "Actuarial Science undergraduate at Universitas Hasanuddin with experience preparing data for life and health reinsurance pricing at IndonesiaRe and reviewing claims at BPJS Kesehatan. Uses Excel, Python and R for data validation, risk modeling and survival analysis.",
+    "items": {
+      "education": [
+        "00000000-0000-4000-8000-000000000002",
+        "50000000-0000-4000-8000-000000000004"
+      ],
+      "experiences": [
+        "50000000-0000-4000-8000-000000000005",
+        "50000000-0000-4000-8000-000000000006",
+        "00000000-0000-4000-8000-000000000006"
+      ],
+      "achievements": [
+        "50000000-0000-4000-8000-000000000015",
+        "00000000-0000-4000-8000-000000000012",
+        "50000000-0000-4000-8000-000000000017"
+      ],
+      "activities": [
+        "50000000-0000-4000-8000-000000000007",
+        "00000000-0000-4000-8000-000000000013",
+        "00000000-0000-4000-8000-000000000015"
+      ],
+      "projects": [
+        "50000000-0000-4000-8000-000000000009",
+        "50000000-0000-4000-8000-000000000010",
+        "50000000-0000-4000-8000-000000000011"
+      ],
+      "publications": [
+        "00000000-0000-4000-8000-000000000003",
+        "00000000-0000-4000-8000-000000000004"
+      ],
+      "certifications": [
+        "00000000-0000-4000-8000-000000000009",
+        "00000000-0000-4000-8000-000000000010"
+      ],
+      "skills": [
+        "00000000-0000-4000-8000-000000000019",
+        "00000000-0000-4000-8000-000000000020",
+        "00000000-0000-4000-8000-000000000021"
+      ]
+    }
+  },
+  {
+    "id": "data-analyst",
+    "name": "Data Analyst",
+    "description": "Mahasiswa Ilmu Aktuaria Universitas Hasanuddin dengan pengalaman mengolah data menggunakan Python, R, dan Excel. Memadukan data spasial untuk memodelkan harga tanah di Makassar serta membangun dasbor pelaporan keuangan untuk Pemerintah Desa Lasiwala.",
+    "description_en": "Actuarial Science undergraduate at Universitas Hasanuddin with experience analyzing data in Python, R and Excel. Combined spatial datasets to model land prices in Makassar and built a financial reporting dashboard for the Lasiwala village government.",
+    "items": {
+      "education": [
+        "00000000-0000-4000-8000-000000000002",
+        "50000000-0000-4000-8000-000000000004"
+      ],
+      "experiences": [
+        "50000000-0000-4000-8000-000000000005",
+        "50000000-0000-4000-8000-000000000006",
+        "00000000-0000-4000-8000-000000000007"
+      ],
+      "achievements": [
+        "00000000-0000-4000-8000-000000000012",
+        "50000000-0000-4000-8000-000000000015",
+        "00000000-0000-4000-8000-000000000011"
+      ],
+      "activities": [
+        "50000000-0000-4000-8000-000000000007",
+        "00000000-0000-4000-8000-000000000014",
+        "00000000-0000-4000-8000-000000000015"
+      ],
+      "projects": [
+        "00000000-0000-4000-8000-000000000005",
+        "50000000-0000-4000-8000-000000000008",
+        "50000000-0000-4000-8000-000000000012"
+      ],
+      "publications": [
+        "00000000-0000-4000-8000-000000000003",
+        "00000000-0000-4000-8000-000000000004"
+      ],
+      "certifications": [
+        "00000000-0000-4000-8000-000000000009",
+        "00000000-0000-4000-8000-000000000010"
+      ],
+      "skills": [
+        "00000000-0000-4000-8000-000000000019",
+        "00000000-0000-4000-8000-000000000021",
+        "00000000-0000-4000-8000-000000000022"
+      ]
+    }
+  }
+]

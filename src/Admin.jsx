@@ -11,6 +11,7 @@ import {
 import { portfolio } from './data/service'
 import { MediaImage } from './Media'
 import './studio.css'
+import CVBuilder from './cv/Builder'
 import WorkOrder, { OrderGrip } from './WorkOrder'
 import { EnglishFields } from './EnglishFields'
 import { translationDraft } from './data/localization.mjs'
@@ -18,6 +19,7 @@ import { base, safeLink } from './settings'
 
 const labels = {
   profile: 'Profil',
+  cv: 'CV Builder',
   metrics: 'Angka di beranda',
   photos: 'Foto pilihan',
   education: 'Pendidikan',
@@ -811,7 +813,7 @@ export default function Admin({ theme }) {
               </button>
             ))}
           </nav>
-          <Manager key={kind} kind={kind} />
+          {kind === 'cv' ? <CVBuilder /> : <Manager key={kind} kind={kind} />}
         </div>
       </main>
     </>

@@ -1,3 +1,4 @@
+import { CVDownload } from './cv/Download'
 import { Language, useLanguage, LanguageSwitch } from './Language'
 import { Timeline, SkillStrip } from './Interactive'
 import React, {
@@ -429,7 +430,7 @@ function FeaturedPhotos({ photos }) {
     </figure>
   )
 }
-function Hero({ profile, sections, entries }) {
+function Hero({ profile, sections, entries, versions }) {
   const { t } = useLanguage()
   const name = (profile?.title || 'Portfolio').split(' '),
     last = name.pop()
@@ -461,6 +462,9 @@ function Hero({ profile, sections, entries }) {
               <a className="btn secondary" href="#experience">
                 {t('Experience')} <ArrowDown size={15} />
               </a>
+            )}
+            {profile && versions?.length > 0 && (
+              <CVDownload entries={entries} versions={versions} />
             )}
           </div>
         </div>
@@ -705,7 +709,12 @@ function PublicPage({ theme, page = '' }) {
           </div>
         ) : (
           <>
-            <Hero profile={profile} entries={entries} sections={sections} />
+            <Hero
+              versions={data.versions}
+              profile={profile}
+              entries={entries}
+              sections={sections}
+            />
             {sections
               .filter((s) => s.key !== 'contact')
               .map((s) => (

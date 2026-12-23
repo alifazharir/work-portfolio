@@ -12,6 +12,8 @@ export default defineConfig(({ mode }) => ({
       name: 'pages-entrypoints',
       async writeBundle(options) {
         const dir = resolve(options.dir || 'dist')
+        const { buildCVs } = await import('./cv-build.mjs')
+        await buildCVs(resolve(dir, 'cv'))
         for (const page of [...pages, 'admin']) {
           const target = resolve(dir, page)
           await mkdir(target, { recursive: true })

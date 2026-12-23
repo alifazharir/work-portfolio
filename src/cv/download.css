@@ -1,0 +1,42 @@
+.cv-open {
+  color: var(--accent);
+}
+.cv-download {
+  max-width: 420px;
+}
+.cv-download > div {
+  padding: 24px;
+}
+.cv-download h2 {
+  font-size: 25px;
+  letter-spacing: -0.04em;
+}
+.cv-download .line-between {
+  margin-bottom: 14px;
+}
+.cv-file {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 15px;
+  border-top: 1px solid var(--line);
+  width: 100%;
+  padding: 16px 4px;
+  color: var(--accent);
+}
+.cv-file:hover {
+  background: var(--tint);
+}
+.cv-file span {
+  display: grid;
+  margin-right: auto;
+  gap: 3px;
+}
+.cv-file strong {
+  font-size: 16px;
+  color: var(--ink);
+}
+.cv-file small {
+  font-size: 12px;
+  color: var(--muted);
+}
