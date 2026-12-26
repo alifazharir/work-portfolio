@@ -118,7 +118,11 @@ export default function CVBuilder() {
       const revision = await portfolio.saveVersions(versions, draft.revision)
       setSnapshot((old) => ({ ...old, versions, cvRevision: revision }))
       setDraft(null)
-      setNotice('Tersimpan. Daftar Unduh CV di peramban ini sudah diperbarui.')
+      setNotice(
+        portfolio.remote
+          ? 'Versi CV tersimpan di Supabase.'
+          : 'Tersimpan. Daftar Unduh CV di peramban ini sudah diperbarui.',
+      )
     } catch (e) {
       setError(e.message)
     } finally {
@@ -302,11 +306,13 @@ export default function CVBuilder() {
         </fieldset>
       )}
       <div className="cv-export">
-        <p>
-          Untuk memperbarui GitHub Pages, simpan konfigurasi ke{' '}
-          <code>src/data/cv.json</code> dan deploy bersama data portofolio yang
-          dirujuk.
-        </p>
+        {!portfolio.remote && (
+          <p>
+            Untuk memperbarui GitHub Pages, simpan konfigurasi ke{' '}
+            <code>src/data/cv.json</code> dan deploy bersama data portofolio
+            yang dirujuk.
+          </p>
+        )}
         <button
           className="text-link"
           disabled={!!draft}

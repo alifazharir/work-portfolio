@@ -27,7 +27,7 @@ window.addEventListener('storage', (event) => {
   if (event.key === namespace + ':change')
     localEvents.dispatchEvent(new Event('change'))
 })
-function notify() {
+export function notify() {
   localEvents.dispatchEvent(new Event('change'))
   if (channel) channel.postMessage('change')
   else
@@ -88,7 +88,7 @@ async function get(store, key) {
     request.onerror = () => reject(request.error)
   })
 }
-function extension(file, slot) {
+export function extension(file, slot) {
   const types =
     slot === 'image_path'
       ? { 'image/webp': 'webp', 'image/jpeg': 'jpg', 'image/png': 'png' }

@@ -227,7 +227,11 @@ function Editor({ kind, row, onClose, onSave, projectCount, glossary }) {
       )
         throw new Error('Pilih foto sebelum menyimpan.')
       await portfolio.save(kind, row, data, files)
-      onSave('Tersimpan di peramban ini.')
+      onSave(
+        portfolio.remote
+          ? 'Tersimpan di Supabase.'
+          : 'Tersimpan di peramban ini.',
+      )
     } catch (e) {
       setError(asError(e))
     } finally {
@@ -566,7 +570,11 @@ function Manager({ kind }) {
     setError('')
     try {
       await portfolio.saveWorkOrder(work, ids)
-      refresh('Urutan proyek tersimpan di peramban ini.')
+      refresh(
+        portfolio.remote
+          ? 'Urutan proyek tersimpan di Supabase.'
+          : 'Urutan proyek tersimpan di peramban ini.',
+      )
     } catch (e) {
       setRows(rows)
       setNotice('')
@@ -579,9 +587,7 @@ function Manager({ kind }) {
     if (
       remove &&
       !window.confirm(
-        'Hapus “' +
-          row.title +
-          '”? Entri ini akan dihapus dari portofolio lokal.',
+        'Hapus “' + row.title + '”? Entri ini akan dihapus dari portofolio.',
       )
     )
       return
@@ -596,7 +602,9 @@ function Manager({ kind }) {
           ? 'Entri dihapus.'
           : row.published
             ? 'Entri dijadikan draf.'
-            : 'Entri diterbitkan di peramban ini.',
+            : portfolio.remote
+              ? 'Entri diterbitkan di Supabase.'
+              : 'Entri diterbitkan di peramban ini.',
       )
     } catch (e) {
       setError(asError(e))
@@ -610,7 +618,12 @@ function Manager({ kind }) {
         <WorkOrder
           close={(saved) => {
             setOrdering(false)
-            if (saved) refresh('Urutan karya tersimpan di peramban ini.')
+            if (saved)
+              refresh(
+                portfolio.remote
+                  ? 'Urutan karya tersimpan di Supabase.'
+                  : 'Urutan karya tersimpan di peramban ini.',
+              )
           }}
         />
       )}
@@ -767,11 +780,18 @@ function Manager({ kind }) {
     </section>
   )
 }
-export default function Admin({ theme }) {
+import StudioAccess, { signOut } from './StudioAccess'
+export default function Admin(props) {
+  const studio = <Studio {...props} />
+  return portfolio.remote ? <StudioAccess>{studio}</StudioAccess> : studio
+}
+function Studio({ theme }) {
   const [kind, setKind] = useState('experiences')
   useEffect(() => {
     document.documentElement.lang = 'id'
-    document.title = 'Studio portofolio · Pratinjau lokal'
+    document.title = portfolio.remote
+      ? 'Studio portofolio'
+      : 'Studio portofolio · Pratinjau lokal'
   }, [])
   return (
     <>
@@ -785,6 +805,11 @@ export default function Admin({ theme }) {
               <ArrowLeft size={15} />
               Portofolio
             </a>
+            {portfolio.remote && (
+              <button className="text-link" onClick={signOut}>
+                Keluar
+              </button>
+            )}
             {theme}
           </div>
         </div>
@@ -793,12 +818,18 @@ export default function Admin({ theme }) {
         <div className="studio-heading">
           <span className="eyebrow">
             <i />
-            Pratinjau lokal
+            {portfolio.remote ? 'Supabase' : 'Pratinjau lokal'}
           </span>
           <h1>Studio portofolio</h1>
           <p>
-            Perubahan dan unggahan tersimpan di peramban ini. Saat kamu
-            menerbitkan konten, hanya pratinjau lokal yang diperbarui.
+            {portfolio.remote ? (
+              'Konten yang diterbitkan dapat dilihat semua pengunjung.'
+            ) : (
+              <>
+                Perubahan dan unggahan tersimpan di peramban ini. Saat kamu
+                menerbitkan konten, hanya pratinjau lokal yang diperbarui.
+              </>
+            )}
           </p>
         </div>
         <div className="studio">

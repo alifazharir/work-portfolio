@@ -32,6 +32,9 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Build static site
         env:
+          # Browser-safe Supabase project settings. RLS controls access.
+          VITE_SUPABASE_URL: https://rasghtyynuwqhhkjxktt.supabase.co
+          VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_o7fBWeaxDD0THudAw_FBnw_yPTObo5M
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}/
         run: pnpm build
       - uses: actions/upload-pages-artifact@v3

@@ -17,7 +17,12 @@ export function saveFile(blob, name) {
 
 // GitHub Pages serves prebuilt PDFs. Local Studio edits use the same layout on demand.
 async function staticPdf(data, file) {
-  if (!import.meta.env.PROD || !globalThis.crypto?.subtle) return
+  if (
+    import.meta.env.VITE_SUPABASE_URL ||
+    !import.meta.env.PROD ||
+    !globalThis.crypto?.subtle
+  )
+    return
   try {
     const response = await fetch(base + 'cv/index.json')
     if (!response.ok) return

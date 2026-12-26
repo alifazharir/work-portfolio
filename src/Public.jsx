@@ -731,7 +731,7 @@ function PublicPage({ theme, page = '' }) {
       <footer className="wrap footer">
         <span>{profile?.title || 'Portfolio'}</span>
         {contact && <FooterContact title={contact.title} rows={socials} />}
-        <a href={base + 'admin/'}>{t('Local studio')}</a>
+        <a href={base + 'admin/'}>{portfolio.remote ? 'Studio' : t('Local studio')}</a>
         <a href="#main">
           {t('Back to top')} <ArrowUp size={14} />
         </a>
